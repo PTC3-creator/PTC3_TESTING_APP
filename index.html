@@ -273,11 +273,16 @@
         <div id="tu_tab1" class="tab-content tu-tab-content active">
             <div class="form-group"><label>⚡ Sơ cấp Un_sơ:</label>
                 <div class="radio-tile-group">
-                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_22" value="22"><label for="so_22">22kV</label></div>
-                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_35" value="35"><label for="so_35">35kV</label></div>
-                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_110" value="110" checked><label for="so_110">110kV</label></div>
-                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_220" value="220"><label for="so_220">220kV</label></div>
-                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_500" value="500"><label for="so_500">500kV</label></div>
+                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_22" value="22" onchange="toggleCustomUnSo()"><label for="so_22">22kV</label></div>
+                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_35" value="35" onchange="toggleCustomUnSo()"><label for="so_35">35kV</label></div>
+                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_110" value="110" checked onchange="toggleCustomUnSo()"><label for="so_110">110kV</label></div>
+                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_220" value="220" onchange="toggleCustomUnSo()"><label for="so_220">220kV</label></div>
+                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_500" value="500" onchange="toggleCustomUnSo()"><label for="so_500">500kV</label></div>
+                    <div class="radio-tile"><input type="radio" name="tu_un_so" id="so_custom" value="custom" onchange="toggleCustomUnSo()"><label for="so_custom">✏️ Khác</label></div>
+                </div>
+                <div id="tu_custom_un_so_box" style="display:none; margin-top:8px; background:#fff; padding:8px 10px; border:1px solid #3182ce; border-radius:6px;">
+                    <label style="font-size:12px; margin-bottom:4px; color:#2b6cb0;">Nhập điện áp sơ cấp tùy chỉnh (kV):</label>
+                    <input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_un_so_custom_val" placeholder="VD: 9 hoặc 10" step="any" style="font-weight:bold; color:#0a3b82; background:#ebf8ff;">
                 </div>
             </div>
             <div class="form-group"><label>🔌 Cuộn Thứ 1:</label>
@@ -350,30 +355,24 @@
 <script>
 // --- CẤU HÌNH CLOUD & DATABASE ---
 const CLOUD_URL = "https://script.google.com/macros/s/AKfycbx32OT-P6qjRkIpc02z1P02dJWvit6Bd01fdkTGNXxzzuaaYRJWuLNHybTtI68eO6vO/exec";
-
-// Cập nhật đúng khóa bảo mật Backend yêu cầu
 const API_TOKEN = "PTC3_DAVID_ANH_2026_SECURE_LOCK"; 
 
-// Cấu hình Database ngầm (IndexedDB) qua localForage
 localforage.config({
     name: 'CBM_PTC3_App',
     storeName: 'evn_cbm_store', 
     description: 'Lưu trữ lịch sử thí nghiệm TU TI Offline'
 });
 
-// Kích hoạt PWA Popup cho iOS Safari
 if (/(iPhone|iPad|iPod)/i.test(navigator.userAgent) && !window.navigator.standalone) {
     setTimeout(function() { document.getElementById('ios-pwa-popup').style.display = 'block'; }, 2000);
 }
 
-// ĐĂNG KÝ SERVICE WORKER (PWA)
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(err => console.error('Service Worker lỗi:', err));
     });
 }
 
-// Hàm chống lỗ hổng XSS
 function escapeHTML(str) {
     if (!str) return '';
     return str.toString().replace(/[&<>'"]/g, function(tag) {
@@ -382,7 +381,6 @@ function escapeHTML(str) {
     });
 }
 
-// HỆ THỐNG TOAST THÔNG BÁO
 function showToast(message, type = 'warning') {
     let container = document.getElementById('toast-container');
     const toast = document.createElement('div');
@@ -395,8 +393,17 @@ function showToast(message, type = 'warning') {
         setTimeout(() => toast.remove(), 300);
     }, 3000);
 }
-// Override alert để không block UI
 window.alert = function(msg) { showToast(msg, 'warning'); };
+
+// Ẩn/hiện ô nhập U sơ cấp tùy chỉnh
+function toggleCustomUnSo() {
+    var isCustom = document.getElementById('so_custom').checked;
+    var box = document.getElementById('tu_custom_un_so_box');
+    box.style.display = isCustom ? 'block' : 'none';
+    if(isCustom) {
+        document.getElementById('tu_un_so_custom_val').focus();
+    }
+}
 
 // ==========================================
 // RENDER UI LƯỚI GRID BAN ĐẦU (Tối ưu Bàn Phím)
@@ -925,7 +932,20 @@ async function tinhTisoTU() {
     var equip = escapeHTML(document.getElementById('tu_equip_global').value.trim()) || "Chưa rõ TB";
     var station = escapeHTML(document.getElementById('tu_station_global').value.trim()) || "Chưa rõ Trạm";
     var tag = equip + " - " + station;
-    var val_so = parseFloat(getRadioValue('tu_un_so'));
+    
+    var radioSoVal = getRadioValue('tu_un_so');
+    var val_so = 110;
+    if (radioSoVal === 'custom') {
+        var customVal = parseFloat(document.getElementById('tu_un_so_custom_val').value);
+        if (isNaN(customVal) || customVal <= 0) {
+            showToast("Sếp vui lòng nhập điện áp sơ cấp tùy chỉnh (kV)!", "warning");
+            return;
+        }
+        val_so = customVal;
+    } else {
+        val_so = parseFloat(radioSoVal);
+    }
+
     var kn1 = getKnTU(val_so, getRadioValue('tu_un_thu1')), kn2 = getKnTU(val_so, getRadioValue('tu_un_thu2')), kn3 = getKnTU(val_so, getRadioValue('tu_un_thu3'));
     
     var tbodyHtml = ""; var detailLog = ""; var hasData = false; var hasAlert = false;
@@ -951,7 +971,7 @@ async function tinhTisoTU() {
 
                 var style = isHighError ? "background-color: #fff5f5; color: #e53e3e;" : "";
                 tbodyHtml += `<tr><td><b>${pname}</b></td><td>${c.name}</td><td>${c.Kn.toFixed(2)}</td><td style="${style}"><b>${Ktt.toFixed(2)}</b></td><td style="${style}"><span class="${isHighError?'error-badge':'pass-badge'}">${(saiso>0?"+":"")+saiso.toFixed(2)}%</span></td></tr>`;
-                detailLog += `<b>▶ ${pname} - ${c.name}</b> [Đ/M: ${c.Kn.toFixed(2)}]<br>&nbsp;&nbsp;└ K_đo: ${Ktt.toFixed(2)} ${isHighError?`<span class="log-error-text">(Sai số: ${(saiso>0?"+":"")+saiso.toFixed(2)}%)</span>`:`(Sai số: ${(saiso>0?"+":"")+saiso.toFixed(2)}%)`}<br>`;
+                detailLog += `<b>▶ ${pname} - ${c.name}</b> [Đ/M (${val_so}kV): ${c.Kn.toFixed(2)}]<br>&nbsp;&nbsp;└ K_đo: ${Ktt.toFixed(2)} ${isHighError?`<span class="log-error-text">(Sai số: ${(saiso>0?"+":"")+saiso.toFixed(2)}%)</span>`:`(Sai số: ${(saiso>0?"+":"")+saiso.toFixed(2)}%)`}<br>`;
             }
         });
     });
@@ -1035,7 +1055,7 @@ async function tinhR1CTU() {
 }
 
 // ==========================================
-// CÁC HÀM TIỆN ÍCH UI & EVENT (Không dùng Async)
+// CÁC HÀM TIỆN ÍCH UI & EVENT
 // ==========================================
 
 function switchMasterTab(type) {
@@ -1126,7 +1146,6 @@ function handleXmlTuHoa(event, ph) {
     reader.readAsText(file);
 }
 
-// Chức năng Toggle UI
 function toggleFullTapsTI(isChecked) { document.querySelectorAll('.ti-extra-tap-row').forEach(e=>e.style.display = isChecked ? 'table-row' : 'none'); }
 function toggleFullTapsR1CTI(isChecked) { document.querySelectorAll('.ti-extra-tap-row-r1c').forEach(e=>e.style.display = isChecked ? 'table-row' : 'none'); }
 function toggleExtraCoilsTI(isChecked) { document.querySelectorAll('.ti-extra-coil').forEach(e=>e.style.display = isChecked ? 'block' : 'none'); }
