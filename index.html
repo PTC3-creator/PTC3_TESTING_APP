@@ -91,6 +91,7 @@
         .btn-delete-item { position: absolute; top: 10px; right: 0; font-size: 10px; background: #fff5f5; color: #e53e3e; border: 1px solid #fc8181; padding: 2px 6px; border-radius: 4px; font-weight: bold; cursor: pointer; }
         .btn-sync-group { display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap;}
         .btn-excel { flex: 1; min-width: 100%; background: #2f855a; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; text-align: center; }
+        .btn-copy-json { width: 100%; background: #4f46e5; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .btn-backup { flex: 1; background: #4a5568; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; }
         .btn-import { flex: 1; background: #3182ce; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 12px; cursor: pointer; }
         .btn-cloud-up { flex: 1; min-width: 100%; background: linear-gradient(135deg, #0284c7 0%, #2b6cb0 100%); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; text-transform: uppercase; margin-bottom: 8px;}
@@ -208,7 +209,11 @@
             <div id="ti_tsb_grid_container"></div> 
             <label class="extra-coils-toggle"><input type="checkbox" id="ti_show_extra_tsb" onchange="toggleExtraCoilsTI(this.checked)"> ➕ HIỂN THỊ THÊM CUỘN 6, 7, 8</label>
             <button class="btn-calc" onclick="tinhTisoTI()">TÍNH TỈ SỐ & KIỂM TRA SAI SỐ TI</button>
-            <div id="ti_result_tiso" class="result-box"><div id="ti_alert_box" class="alert-banner"></div><table class="table-result"><thead><tr><th>Cuộn</th><th>Đầu phân dòng</th><th>TSB Chuẩn</th><th>Pha A</th><th>Pha B</th><th>Pha C</th></tr></thead><tbody id="ti_result_table_body"></tbody></table></div>
+            <div id="ti_result_tiso" class="result-box">
+                <div id="ti_alert_box" class="alert-banner"></div>
+                <table class="table-result"><thead><tr><th>Cuộn</th><th>Đầu phân dòng</th><th>TSB Chuẩn</th><th>Pha A</th><th>Pha B</th><th>Pha C</th></tr></thead><tbody id="ti_result_table_body"></tbody></table>
+                <button type="button" class="btn-copy-json" onclick="copyKetQuaJson('ti', 'tsb')">📋 COPY JSON TỈ SỐ TI</button>
+            </div>
         </div>
 
         <div id="ti_tab2" class="tab-content ti-tab-content">
@@ -228,7 +233,11 @@
             <div id="ti_r1c_grid_container"></div>
             <label class="extra-coils-toggle"><input type="checkbox" id="ti_show_extra_r1c" onchange="toggleExtraCoilsR1CTI(this.checked)"> ➕ HIỂN THỊ THÊM CUỘN 6, 7, 8</label>
             <button class="btn-calc" onclick="tinhR1CTI()">QUY ĐỔI VỀ 75°C & KIỂM TRA ĐỘ LỆCH PHA TI</button>
-            <div id="ti_result_r1c" class="result-box"><div id="ti_alert_box_r1c" class="alert-banner"></div><table class="table-result"><thead><tr><th>Cuộn</th><th>Phân dòng</th><th>Pha A (75°C)</th><th>Pha B (75°C)</th><th>Pha C (75°C)</th></tr></thead><tbody id="ti_result_r1c_body"></tbody></table></div>
+            <div id="ti_result_r1c" class="result-box">
+                <div id="ti_alert_box_r1c" class="alert-banner"></div>
+                <table class="table-result"><thead><tr><th>Cuộn</th><th>Phân dòng</th><th>Pha A (75°C)</th><th>Pha B (75°C)</th><th>Pha C (75°C)</th></tr></thead><tbody id="ti_result_r1c_body"></tbody></table>
+                <button type="button" class="btn-copy-json" onclick="copyKetQuaJson('ti', 'r1c')">📋 COPY JSON R1C TI</button>
+            </div>
         </div>
         
         <div id="ti_tab3" class="tab-content ti-tab-content">
@@ -240,6 +249,7 @@
             <button class="btn-calc" onclick="luuTuHoaTI()">LƯU KẾT QUẢ ĐẶC TÍNH TỪ HOÁ</button>
             <div id="ti_result_th" class="result-box">
                 <table class="table-result"><thead><tr><th>Phân dòng</th><th>Điểm 1</th><th>Điểm 2</th><th>Điểm 3</th><th>Khuỷu (Knee)</th></tr></thead><tbody id="ti_result_th_body"></tbody></table>
+                <button type="button" class="btn-copy-json" onclick="copyKetQuaJson('ti', 'th')">📋 COPY JSON TỪ HOÁ TI</button>
             </div>
         </div>
 
@@ -312,7 +322,11 @@
             <hr>
             <div id="tu_phas_container"></div>
             <button class="btn-calc" onclick="tinhTisoTU()">TÍNH TỈ SỐ & KIỂM TRA SAI SỐ TU</button>
-            <div id="tu_result_tiso" class="result-box"><div id="tu_alert_box" class="alert-banner"></div><table class="table-result"><thead><tr><th>Pha</th><th>Cuộn</th><th>Kn Chuẩn</th><th>K_đo</th><th>Sai số (%)</th></tr></thead><tbody id="tu_result_table_body"></tbody></table></div>
+            <div id="tu_result_tiso" class="result-box">
+                <div id="tu_alert_box" class="alert-banner"></div>
+                <table class="table-result"><thead><tr><th>Pha</th><th>Cuộn</th><th>Kn Chuẩn</th><th>K_đo</th><th>Sai số (%)</th></tr></thead><tbody id="tu_result_table_body"></tbody></table>
+                <button type="button" class="btn-copy-json" onclick="copyKetQuaJson('tu', 'tsb')">📋 COPY JSON TỈ SỐ TU</button>
+            </div>
         </div>
 
         <div id="tu_tab2" class="tab-content tu-tab-content">
@@ -327,7 +341,11 @@
             <div style="font-size: 13px; font-weight: 800; color: #0a3b82; margin-bottom: 8px; text-align: center;">📊 NHẬP NHIỆT ĐỘ (°C) & ĐIỆN TRỞ R1C (mΩ):</div>
             <div id="tu_phas_container_r1c"></div>
             <button class="btn-calc" onclick="tinhR1CTU()">QUY ĐỔI VỀ 75°C & KIỂM TRA ĐỘ LỆCH PHA TU</button>
-            <div id="tu_result_r1c" class="result-box"><div id="tu_alert_box_r1c" class="alert-banner"></div><table class="table-result"><thead><tr><th>Pha</th><th>Nhiệt độ (°C)</th><th>Hệ số k</th><th>R1 @ 75°C (mΩ)</th><th>R2 @ 75°C (mΩ)</th><th>R3 @ 75°C (mΩ)</th></tr></thead><tbody id="tu_result_r1c_table_body"></tbody></table></div>
+            <div id="tu_result_r1c" class="result-box">
+                <div id="tu_alert_box_r1c" class="alert-banner"></div>
+                <table class="table-result"><thead><tr><th>Pha</th><th>Nhiệt độ (°C)</th><th>Hệ số k</th><th>R1 @ 75°C (mΩ)</th><th>R2 @ 75°C (mΩ)</th><th>R3 @ 75°C (mΩ)</th></tr></thead><tbody id="tu_result_r1c_table_body"></tbody></table>
+                <button type="button" class="btn-copy-json" onclick="copyKetQuaJson('tu', 'r1c')">📋 COPY JSON R1C TU</button>
+            </div>
         </div>
 
         <div id="tu_tab3" class="tab-content tu-tab-content">
@@ -395,7 +413,6 @@ function showToast(message, type = 'warning') {
 }
 window.alert = function(msg) { showToast(msg, 'warning'); };
 
-// Ẩn/hiện ô nhập U sơ cấp tùy chỉnh
 function toggleCustomUnSo() {
     var isCustom = document.getElementById('so_custom').checked;
     var box = document.getElementById('tu_custom_un_so_box');
@@ -405,8 +422,36 @@ function toggleCustomUnSo() {
     }
 }
 
+// HÀM COPY JSON NHANH TỪNG HẠNG MỤC
+async function copyKetQuaJson(type, category) {
+    try {
+        var key = type === 'ti' ? 'evn_ti_history' : 'evn_tu_history';
+        var history = (await localforage.getItem(key)) || [];
+        if (history.length === 0) {
+            showToast("Chưa có kết quả để copy!", "warning");
+            return;
+        }
+        var lastRec = history[0];
+        var dataToCopy = null;
+        var nameCategory = "";
+
+        if (category === 'tsb') { dataToCopy = lastRec.rawTSB; nameCategory = "TỈ SỐ"; }
+        else if (category === 'r1c') { dataToCopy = lastRec.rawR1C; nameCategory = "R1C (75°C)"; }
+        else if (category === 'th') { dataToCopy = lastRec.rawTH; nameCategory = "TỪ HOÁ"; }
+
+        if (dataToCopy) {
+            await navigator.clipboard.writeText(JSON.stringify(dataToCopy, null, 2));
+            showToast("✅ Đã copy JSON " + nameCategory + " vào Clipboard!", "success");
+        } else {
+            showToast("Chưa có dữ liệu " + category.toUpperCase() + "!", "warning");
+        }
+    } catch (err) {
+        showToast("Lỗi sao chép dữ liệu!", "error");
+    }
+}
+
 // ==========================================
-// RENDER UI LƯỚI GRID BAN ĐẦU (Tối ưu Bàn Phím)
+// RENDER UI LƯỚI GRID BAN ĐẦU
 // ==========================================
 document.addEventListener("DOMContentLoaded", function() {
     const phases = ['a', 'b', 'c'];
@@ -471,7 +516,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 // ==========================================
-// CÁC HÀM TƯƠNG TÁC VỚI DATABASE (INDEXEDDB)
+// CÁC HÀM TƯƠNG TÁC DATABASE
 // ==========================================
 
 async function luuVaoDatabase(type, record) {
@@ -747,7 +792,7 @@ function dongBoCloudDown(typeStr) {
 }
 
 // ==========================================
-// CÁC HÀM TÍNH TOÁN NGHIỆP VỤ CỐT LÕI (TI & TU)
+// TÍNH TOÁN NGHIỆP VỤ & TẠO JSON CHI TIẾT
 // ==========================================
 
 async function tinhTisoTI() {
@@ -758,7 +803,7 @@ async function tinhTisoTI() {
     var isFullTaps = document.getElementById('ti_full_taps').checked;
     
     var tbodyHtml = ""; var detailLog = ""; var hasData = false; var hasAlert = false;
-    var rawDataTSB = { type: 'TI', maxError: 0, tableData: [] };
+    var rawDataTSB = { type: 'TI_TSB', maxError: 0, tableData: [] };
 
     for (var c = 1; c <= maxCoils; c++) {
         var maxTaps = isFullTaps ? 5 : 1; var coilHasData = false; var coilRowsHtml = "";
@@ -775,7 +820,7 @@ async function tinhTisoTI() {
                 coilHasData = true; hasData = true;
                 var tapNameRaw = document.getElementById(`ti_tap_name_tsb_c${c}_t${t}`)?.value.trim() || `Đầu ${t}`;
                 var tapName = escapeHTML(tapNameRaw);
-                var rowObj = { coil: c, tap: tapName, nominal: `${ip_n}/${is_n}` };
+                var rowObj = { coil: c, tap: tapName, nominal: `${ip_n}/${is_n}`, a: null, b: null, c: null, err_a: null, err_b: null, err_c: null };
                 var rowCells = ""; var tapHasError = false; var logBlock = "";
 
                 [a_meas, b_meas, c_meas].forEach((meas, idx) => {
@@ -785,11 +830,16 @@ async function tinhTisoTI() {
                         if(Math.abs(saiso) > Math.abs(rawDataTSB.maxError)) rawDataTSB.maxError = saiso;
                         var Ratio_P_Actual = (ip_n / meas) * is_n;
                         var isHighError = Math.abs(saiso) > 0.5; if(isHighError) { tapHasError = true; hasAlert = true; }
+                        
+                        rowObj[key] = parseFloat(Ratio_P_Actual.toFixed(2));
+                        rowObj['err_' + key] = parseFloat(saiso.toFixed(2));
+
                         rowCells += `<td style="${isHighError?'background-color:#fff5f5;color:#e53e3e;':''}"><b>${Ratio_P_Actual.toFixed(2)}/${is_n}</b><br><span class="${isHighError?'error-badge':'pass-badge'}">${(saiso>0?"+":"")+saiso.toFixed(2)}%</span></td>`;
                         var pLog = `Pha ${key.toUpperCase()}: ${Ratio_P_Actual.toFixed(2)}/${is_n} (${(saiso>0?"+":"")+saiso.toFixed(2)}%)`;
                         logBlock += `&nbsp;&nbsp;${idx===2?"└":"├"} ${isHighError?`<span class="log-error-text">${pLog}</span>`:pLog}<br>`;
                     } else { rowCells += `<td>-</td>`; }
                 });
+                rawDataTSB.tableData.push(rowObj);
                 coilRowsHtml += `<tr>${t===1 ? `<td rowspan="[ROWSPAN]" style="vertical-align:middle;"><b>${c}</b></td>` : ""}<td><b>${tapHasError?`<span style="color:#e53e3e;">${tapName}</span>`:tapName}</b></td><td>${ip_n}/${is_n}</td>${rowCells}</tr>`;
                 detailLog += `${tapHasError?`<span class="log-error-text"><b>▶ Cuộn ${c} [${tapName}]</b></span>`:`<b>▶ Cuộn ${c} [${tapName}]</b>`}<br>${logBlock}`;
             }
@@ -823,7 +873,7 @@ async function tinhR1CTI() {
     var isFullTaps = document.getElementById('ti_full_taps_r1c').checked;
     
     var tbodyHtml = ""; var detailLog = ""; var hasData = false; var hasAlertR1C = false;
-    var rawDataR1C = { type: 'TI', maxLech: 0, coils: {}, tableData: [] };
+    var rawDataR1C = { type: 'TI_R1C', maxLech: 0, coils: {}, tableData: [] };
 
     for (var c = 1; c <= maxCoils; c++) {
         var maxTaps = isFullTaps ? 5 : 1; var coilHasData = false; var coilRowsHtml = "";
@@ -843,7 +893,7 @@ async function tinhR1CTI() {
                 [r_a, r_b, r_c].forEach((meas, idx) => {
                     if(!isNaN(meas)) {
                         var r_75 = meas * k_factors[idx]; r_75_vals[idx] = r_75; r_75_arr.push(r_75);
-                        if(!tapLoggedForTrend) { if(idx===0) coilVals.A = r_75; if(idx===1) coilVals.B = r_75; if(idx===2) coilVals.C = r_75; }
+                        if(!tapLoggedForTrend) { if(idx===0) coilVals.A = parseFloat(r_75.toFixed(2)); if(idx===1) coilVals.B = parseFloat(r_75.toFixed(2)); if(idx===2) coilVals.C = parseFloat(r_75.toFixed(2)); }
                     }
                 });
                 tapLoggedForTrend = true; 
@@ -854,6 +904,15 @@ async function tinhR1CTI() {
                     if(lechTap > rawDataR1C.maxLech) rawDataR1C.maxLech = lechTap;
                     if (lechTap > 10.0) { isHighErrorTap = true; hasAlertR1C = true; }
                 }
+
+                rawDataR1C.tableData.push({
+                    coil: c,
+                    tap: tapName,
+                    ra_75: r_75_vals[0] !== null ? parseFloat(r_75_vals[0].toFixed(2)) : null,
+                    rb_75: r_75_vals[1] !== null ? parseFloat(r_75_vals[1].toFixed(2)) : null,
+                    rc_75: r_75_vals[2] !== null ? parseFloat(r_75_vals[2].toFixed(2)) : null,
+                    lech: parseFloat(lechTap.toFixed(2))
+                });
 
                 var rowCells = ""; var logBlock = "";
                 r_75_vals.forEach((r_75, idx) => {
@@ -915,6 +974,16 @@ async function luuTuHoaTI() {
                 var u3_str = !isNaN(u3) ? u3.toFixed(2) : "-"; var i3_str = !isNaN(i3) ? i3.toFixed(2) : "-";
                 var uk_str = !isNaN(uk) ? uk.toFixed(2) : "-"; var ik_str = !isNaN(ik) ? ik.toFixed(2) : "-";
 
+                rawDataTH.tableData.push({
+                    phase: ph.id.toUpperCase(),
+                    coil: c,
+                    tap: tap,
+                    p1: { u: parseFloat(u1.toFixed(2)), i: parseFloat(i1.toFixed(2)) },
+                    p2: { u: parseFloat(u2.toFixed(2)), i: parseFloat(i2.toFixed(2)) },
+                    p3: { u: parseFloat(u3.toFixed(2)), i: parseFloat(i3.toFixed(2)) },
+                    knee: { u: parseFloat(uk.toFixed(2)), i: parseFloat(ik.toFixed(2)) }
+                });
+
                 phaseHtml += `<tr><td>U(V) / I(mA)<br><b style="color:#e32219;">${tap}</b></td><td>${u1_str}<br><b>${i1_str}</b></td><td>${u2_str}<br><b>${i2_str}</b></td><td>${u3_str}<br><b>${i3_str}</b></td><td style="background:#fffaf0;"><span style="color:#d69e2e">Khuỷu</span><br><b>${uk_str}V / ${ik_str}mA</b></td></tr>`;
                 phaseLog += `&nbsp;&nbsp;├ <b>Cuộn ${c} [${tap}]</b>: Điểm khuỷu (${uk_str}V, ${ik_str}mA)<br>&nbsp;&nbsp;│ &nbsp;&nbsp;└ P1(${u1_str}V, ${i1_str}mA) | P2(${u2_str}V, ${i2_str}mA) | P3(${u3_str}V, ${i3_str}mA)<br>`;
             }
@@ -949,7 +1018,7 @@ async function tinhTisoTU() {
     var kn1 = getKnTU(val_so, getRadioValue('tu_un_thu1')), kn2 = getKnTU(val_so, getRadioValue('tu_un_thu2')), kn3 = getKnTU(val_so, getRadioValue('tu_un_thu3'));
     
     var tbodyHtml = ""; var detailLog = ""; var hasData = false; var hasAlert = false;
-    var rawDataTSB = { type: 'TU', maxError: 0, tableData: [] };
+    var rawDataTSB = { type: 'TU_TSB', maxError: 0, tableData: [] };
 
     ['a', 'b', 'c'].forEach((ph, idx) => {
         var pname = ['Pha A', 'Pha B', 'Pha C'][idx];
@@ -968,6 +1037,14 @@ async function tinhTisoTU() {
                 var saiso = ((Ktt - c.Kn) / c.Kn) * 100;
                 if(Math.abs(saiso) > Math.abs(rawDataTSB.maxError)) rawDataTSB.maxError = saiso;
                 var isHighError = Math.abs(saiso) > 0.5; if (isHighError) hasAlert = true;
+
+                rawDataTSB.tableData.push({
+                    phase: ph.toUpperCase(),
+                    coil: c.name,
+                    kn_nominal: parseFloat(c.Kn.toFixed(2)),
+                    k_measured: parseFloat(Ktt.toFixed(2)),
+                    error: parseFloat(saiso.toFixed(2))
+                });
 
                 var style = isHighError ? "background-color: #fff5f5; color: #e53e3e;" : "";
                 tbodyHtml += `<tr><td><b>${pname}</b></td><td>${c.name}</td><td>${c.Kn.toFixed(2)}</td><td style="${style}"><b>${Ktt.toFixed(2)}</b></td><td style="${style}"><span class="${isHighError?'error-badge':'pass-badge'}">${(saiso>0?"+":"")+saiso.toFixed(2)}%</span></td></tr>`;
@@ -997,7 +1074,7 @@ async function tinhR1CTU() {
     var T_const = parseFloat(getRadioValue('tu_material'));
     var hasData = false;
     
-    var rawDataR1C = { type: 'TU', maxLech: 0, coils: { 1:{A:null,B:null,C:null}, 2:{A:null,B:null,C:null}, 3:{A:null,B:null,C:null} }, tableData: [] };
+    var rawDataR1C = { type: 'TU_R1C', maxLech: 0, coils: { 1:{A:null,B:null,C:null}, 2:{A:null,B:null,C:null}, 3:{A:null,B:null,C:null} }, tableData: [] };
     var phaRows = [];
 
     [ { name: "Pha A", ph: 'a'}, { name: "Pha B", ph: 'b'}, { name: "Pha C", ph: 'c'} ].forEach(p => {
@@ -1013,9 +1090,9 @@ async function tinhR1CTU() {
             var r2_75 = !isNaN(v2) ? v2 * k_pha : NaN; 
             var r3_75 = !isNaN(v3) ? v3 * k_pha : NaN; 
 
-            rawDataR1C.coils[1][phaKey] = isNaN(r1_75) ? null : r1_75;
-            rawDataR1C.coils[2][phaKey] = isNaN(r2_75) ? null : r2_75;
-            rawDataR1C.coils[3][phaKey] = isNaN(r3_75) ? null : r3_75;
+            rawDataR1C.coils[1][phaKey] = isNaN(r1_75) ? null : parseFloat(r1_75.toFixed(2));
+            rawDataR1C.coils[2][phaKey] = isNaN(r2_75) ? null : parseFloat(r2_75.toFixed(2));
+            rawDataR1C.coils[3][phaKey] = isNaN(r3_75) ? null : parseFloat(r3_75.toFixed(2));
             phaRows.push({ name: p.name, t: t_pha, k: k_pha, r1: r1_75, r2: r2_75, r3: r3_75 });
         }
     });
@@ -1038,6 +1115,15 @@ async function tinhR1CTU() {
     if(hasAlertR1C) { detailLog = `<span class="log-error-text">▶ CẢNH BÁO: ĐỘ LỆCH R1C VƯỢT 10%</span><br>`; }
 
     phaRows.forEach(row => {
+        rawDataR1C.tableData.push({
+            phase: row.name,
+            temp: row.t,
+            k: parseFloat(row.k.toFixed(2)),
+            r1_75: !isNaN(row.r1) ? parseFloat(row.r1.toFixed(2)) : null,
+            r2_75: !isNaN(row.r2) ? parseFloat(row.r2.toFixed(2)) : null,
+            r3_75: !isNaN(row.r3) ? parseFloat(row.r3.toFixed(2)) : null
+        });
+
         tbodyHtml += `<tr><td><b>${row.name}</b></td><td>${row.t}</td><td>${row.k.toFixed(2)}</td><td style="${lechC1>10?"background-color:#fff5f5;color:#e53e3e;":""}"><b>${(!isNaN(row.r1)?row.r1.toFixed(2):"-")}</b></td><td style="${lechC2>10?"background-color:#fff5f5;color:#e53e3e;":""}"><b>${(!isNaN(row.r2)?row.r2.toFixed(2):"-")}</b></td><td style="${lechC3>10?"background-color:#fff5f5;color:#e53e3e;":""}"><b>${(!isNaN(row.r3)?row.r3.toFixed(2):"-")}</b></td></tr>`;
         detailLog += `<b>▶ ${row.name} (${row.t}°C)</b> - k: ${row.k.toFixed(2)}<br>&nbsp;&nbsp;├ R1: ${lechC1>10?`<span class="log-error-text">${!isNaN(row.r1)?row.r1.toFixed(2):"-"}</span>`:(!isNaN(row.r1)?row.r1.toFixed(2):"-")} mΩ<br>&nbsp;&nbsp;├ R2: ${lechC2>10?`<span class="log-error-text">${!isNaN(row.r2)?row.r2.toFixed(2):"-"}</span>`:(!isNaN(row.r2)?row.r2.toFixed(2):"-")} mΩ<br>&nbsp;&nbsp;└ R3: ${lechC3>10?`<span class="log-error-text">${!isNaN(row.r3)?row.r3.toFixed(2):"-"}</span>`:(!isNaN(row.r3)?row.r3.toFixed(2):"-")} mΩ<br>`;
     });
@@ -1055,7 +1141,7 @@ async function tinhR1CTU() {
 }
 
 // ==========================================
-// CÁC HÀM TIỆN ÍCH UI & EVENT
+// TIỆN ÍCH UI & EVENT
 // ==========================================
 
 function switchMasterTab(type) {
