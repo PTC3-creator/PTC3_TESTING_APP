@@ -242,7 +242,7 @@
         
         <div id="ti_tab3" class="tab-content ti-tab-content">
             <div style="background:#e6fffa; border:1px dashed #319795; padding:10px; border-radius:8px; margin-bottom:15px; font-size:12px; color:#285e61; line-height:1.5;">
-                <b>💡 HƯỚNG DẪN:</b> Chọn tải lên File XML của từng Pha. App sẽ quét, tách chính xác điểm Khuỷu và mốc 25%, 50%, 75% chuẩn máy Omicron.
+                <b>💡 HƯỚNG DẪN:</b> Chọn tải lên File XML của từng Pha. App sẽ quét, tách chính xác điểm Khuỷu và mốc 25%, 50%, 75% chuẩn máy Omicron[cite: 1, 2].
             </div>
             <div id="ti_th_grid_container"></div>
             <label class="extra-coils-toggle"><input type="checkbox" id="ti_show_extra_th" onchange="toggleExtraCoilsTH(this.checked)"> ➕ HIỂN THỊ THÊM CUỘN 6, 7, 8</label>
@@ -371,7 +371,6 @@
 </div>
 
 <script>
-// --- CẤU HÌNH CLOUD & DATABASE ---
 const CLOUD_URL = "https://script.google.com/macros/s/AKfycbx32OT-P6qjRkIpc02z1P02dJWvit6Bd01fdkTGNXxzzuaaYRJWuLNHybTtI68eO6vO/exec";
 const API_TOKEN = "PTC3_DAVID_ANH_2026_SECURE_LOCK"; 
 
@@ -422,7 +421,7 @@ function toggleCustomUnSo() {
     }
 }
 
-// HÀM COPY JSON NHANH TỪNG HẠNG MỤC
+// HÀM COPY JSON TỪNG HẠNG MỤC
 async function copyKetQuaJson(type, category) {
     try {
         var key = type === 'ti' ? 'evn_ti_history' : 'evn_tu_history';
@@ -458,7 +457,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const phaseIcons = ['🟡 PHA A', '🟢 PHA B', '🔴 PHA C'];
     const tapNames = ['S1-S2', 'S1-S3', 'S1-S4', 'S1-S5', 'S1-S6']; 
     
-    // --- TI TSB ---
+    // TI TSB
     let tiTsbGridHtml = '';
     for(let c=1; c<=8; c++) {
         let coilDisplay = c > 5 ? 'style="display:none;" class="pha-card ti-extra-coil"' : 'class="pha-card ti-coil-card"';
@@ -472,7 +471,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     document.getElementById('ti_tsb_grid_container').innerHTML = tiTsbGridHtml;
 
-    // --- TI R1C ---
+    // TI R1C
     let tiR1cHtml = '';
     for(let c=1; c<=8; c++) {
         let coilDisplay = c > 5 ? 'style="display:none;" class="pha-card ti-extra-coil-r1c"' : 'class="pha-card ti-coil-card"';
@@ -485,7 +484,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     document.getElementById('ti_r1c_grid_container').innerHTML = tiR1cHtml;
 
-    // --- TI TỪ HOÁ ---
+    // TI TỪ HOÁ
     let tiTuHoaHtml = '';
     const phasesR = [{id:'a', name:'🟡 PHA A'}, {id:'b', name:'🟢 PHA B'}, {id:'c', name:'🔴 PHA C'}];
     phasesR.forEach((ph) => {
@@ -498,14 +497,14 @@ document.addEventListener("DOMContentLoaded", function() {
     });
     document.getElementById('ti_th_grid_container').innerHTML = tiTuHoaHtml;
 
-    // --- TU TSB ---
+    // TU TSB
     let tuTsbHtml = '';
     phases.forEach((p, idx) => {
         tuTsbHtml += `<div class="pha-card"><div class="pha-title"><span>${phaseIcons[idx]}</span></div><div class="grid-2col-input" style="margin-bottom:6px;"><div>U1 sơ (kV): <input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_u${p}_s1" value="10"></div><div>U2 sơ (kV): <input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_u${p}_s2" value="10"></div></div><div class="sec-title">Cuộn Thứ 1 (V):</div><div class="grid-2col-input" style="margin-bottom:6px;"><input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_u2${p}1_1" step="any"><input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_u2${p}1_2" step="any"></div><div class="sec-title">Cuộn Thứ 2 (V):</div><div class="grid-2col-input" style="margin-bottom:6px;"><input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_u2${p}2_1" step="any"><input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_u2${p}2_2" step="any"></div><div class="sec-title">Cuộn Thứ 3 (V):</div><div class="grid-2col-input"><input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_u2${p}3_1" step="any"><input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_u2${p}3_2" step="any"></div></div>`;
     });
     document.getElementById('tu_phas_container').innerHTML = tuTsbHtml;
 
-    // --- TU R1C ---
+    // TU R1C
     let tuR1cHtml = '';
     phases.forEach((p, idx) => {
         tuR1cHtml += `<div class="pha-card"><div class="pha-title"><span>${phaseIcons[idx]}</span><span>🌡️ T (°C): <input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_temp_${p}" value="30" class="mini-in" style="width:55px !important;"></span></div><div class="grid-3col-input"><div class="coil-item"><label>Cuộn 1</label><input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_r${p}_1" step="any"></div><div class="coil-item"><label>Cuộn 2</label><input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_r${p}_2" step="any"></div><div class="coil-item"><label>Cuộn 3</label><input type="number" inputmode="decimal" pattern="[0-9]*" id="tu_r${p}_3" step="any"></div></div></div>`;
@@ -744,10 +743,10 @@ function dongBoCloudDown(typeStr) {
         secretKey: API_TOKEN
     };
 
-    fetch(CLOUD_URL, {
+    fetch(CLOUD_URL, { 
         method: "POST", 
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload) 
     })
     .then(res => res.json())
     .then(async data => {
@@ -981,7 +980,7 @@ async function luuTuHoaTI() {
                     p1: { u: parseFloat(u1.toFixed(2)), i: parseFloat(i1.toFixed(2)) },
                     p2: { u: parseFloat(u2.toFixed(2)), i: parseFloat(i2.toFixed(2)) },
                     p3: { u: parseFloat(u3.toFixed(2)), i: parseFloat(i3.toFixed(2)) },
-                    knee: { u: parseFloat(uk.toFixed(2)), i: parseFloat(ik.toFixed(2)) }
+                    knee: { u: !isNaN(uk) ? parseFloat(uk.toFixed(2)) : 0, i: !isNaN(ik) ? parseFloat(ik.toFixed(2)) : 0 }
                 });
 
                 phaseHtml += `<tr><td>U(V) / I(mA)<br><b style="color:#e32219;">${tap}</b></td><td>${u1_str}<br><b>${i1_str}</b></td><td>${u2_str}<br><b>${i2_str}</b></td><td>${u3_str}<br><b>${i3_str}</b></td><td style="background:#fffaf0;"><span style="color:#d69e2e">Khuỷu</span><br><b>${uk_str}V / ${ik_str}mA</b></td></tr>`;
@@ -992,7 +991,8 @@ async function luuTuHoaTI() {
     });
     
     if(!hasData) { showToast("Sếp chưa nhập số liệu Từ hoá ạ!", "warning"); return; }
-    document.getElementById('ti_result_th_body').innerHTML = tbodyHtml; document.getElementById('ti_result_th').style.display = 'block';
+    document.getElementById('ti_result_th_body').innerHTML = tbodyHtml; 
+    document.getElementById('ti_result_th').style.display = 'block';
     
     await luuVaoDatabase('ti', { time: layThoiGian(), type: "Từ Hoá TI", tag: tag, equip: equip, station: station, detail: detailLog, rawData: rawDataTH });
 }
