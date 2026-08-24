@@ -521,7 +521,7 @@ async function checkHistoryDrift(type, currentTag, currentData, dataType) {
         
         if (dataType === 'TSB' && oldRecord && oldRecord.rawTSB) {
             var diffTsb = Math.abs(Math.abs(currentData.maxError) - Math.abs(oldRecord.rawTSB.maxError));
-            if (diffTsb > 0.5) { alertStr += "<br>⚠️ <b>CBM TSB:</b> Sai số thay đổi " + diffTsb.toFixed(3) + "% so với lần đo gần nhất!"; } 
+            if (diffTsb > 0.5) { alertStr += "<br>⚠️ <b>CBM TSB:</b> Sai số thay đổi " + diffTsb.toFixed(2) + "% so với lần đo gần nhất!"; } 
         }
         else if (dataType === 'R1C') {
             if (initialRecord && initialRecord.rawR1C && initialRecord.rawR1C.coils) {
@@ -532,7 +532,7 @@ async function checkHistoryDrift(type, currentTag, currentData, dataType) {
                             var curVal = currentData.coils[c][p]; var initVal = initialRecord.rawR1C.coils[c][p];
                             if (curVal && initVal && initVal > 0) {
                                 var change = Math.abs(curVal - initVal) / initVal * 100;
-                                if (change > 5.0) { has5PercentDrift = true; driftDetails.push(`Cuộn ${c} Pha ${p} lệch ${change.toFixed(1)}%`); }
+                                if (change > 5.0) { has5PercentDrift = true; driftDetails.push(`Cuộn ${c} Pha ${p} lệch ${change.toFixed(2)}%`); }
                             }
                         });
                     }
@@ -778,8 +778,8 @@ async function tinhTisoTI() {
                         if(Math.abs(saiso) > Math.abs(rawDataTSB.maxError)) rawDataTSB.maxError = saiso;
                         var Ratio_P_Actual = (ip_n / meas) * is_n;
                         var isHighError = Math.abs(saiso) > 0.5; if(isHighError) { tapHasError = true; hasAlert = true; }
-                        rowCells += `<td style="${isHighError?'background-color:#fff5f5;color:#e53e3e;':''}"><b>${Ratio_P_Actual.toFixed(2)}/${is_n}</b><br><span class="${isHighError?'error-badge':'pass-badge'}">${(saiso>0?"+":"")+saiso.toFixed(3)}%</span></td>`;
-                        var pLog = `Pha ${key.toUpperCase()}: ${Ratio_P_Actual.toFixed(2)}/${is_n} (${(saiso>0?"+":"")+saiso.toFixed(3)}%)`;
+                        rowCells += `<td style="${isHighError?'background-color:#fff5f5;color:#e53e3e;':''}"><b>${Ratio_P_Actual.toFixed(2)}/${is_n}</b><br><span class="${isHighError?'error-badge':'pass-badge'}">${(saiso>0?"+":"")+saiso.toFixed(2)}%</span></td>`;
+                        var pLog = `Pha ${key.toUpperCase()}: ${Ratio_P_Actual.toFixed(2)}/${is_n} (${(saiso>0?"+":"")+saiso.toFixed(2)}%)`;
                         logBlock += `&nbsp;&nbsp;${idx===2?"└":"├"} ${isHighError?`<span class="log-error-text">${pLog}</span>`:pLog}<br>`;
                     } else { rowCells += `<td>-</td>`; }
                 });
@@ -852,15 +852,15 @@ async function tinhR1CTI() {
                 r_75_vals.forEach((r_75, idx) => {
                     var key = ['a','b','c'][idx];
                     if (r_75 !== null) {
-                        rowCells += `<td style="${isHighErrorTap?'background-color:#fff5f5;color:#e53e3e;':''}"><b>${r_75.toFixed(4)}</b></td>`;
-                        var pLog = `Pha ${key.toUpperCase()}: ${r_75.toFixed(4)} Ω`;
+                        rowCells += `<td style="${isHighErrorTap?'background-color:#fff5f5;color:#e53e3e;':''}"><b>${r_75.toFixed(2)}</b></td>`;
+                        var pLog = `Pha ${key.toUpperCase()}: ${r_75.toFixed(2)} Ω`;
                         logBlock += `&nbsp;&nbsp;${idx===2?"└":"├"} ${isHighErrorTap?`<span class="log-error-text">${pLog}</span>`:pLog}<br>`;
                     } else { rowCells += `<td>-</td>`; }
                 });
 
-                var tapHtml = isHighErrorTap ? `<span style="color:#e53e3e;">${tapName}</span><br><span class="error-badge">Lệch ${lechTap.toFixed(1)}%</span>` : tapName;
+                var tapHtml = isHighErrorTap ? `<span style="color:#e53e3e;">${tapName}</span><br><span class="error-badge">Lệch ${lechTap.toFixed(2)}%</span>` : tapName;
                 coilRowsHtml += `<tr>${t===1 ? `<td rowspan="[ROWSPAN]" style="vertical-align:middle;"><b>${c}</b></td>` : ""}<td><b>${tapHtml}</b></td>${rowCells}</tr>`;
-                detailLog += `${isHighErrorTap?`<span class="log-error-text"><b>▶ Cuộn ${c} [${tapName}]</b> (Lệch ${lechTap.toFixed(1)}%)</span>`:`<b>▶ Cuộn ${c} [${tapName}]</b>`}:<br>${logBlock}`;
+                detailLog += `${isHighErrorTap?`<span class="log-error-text"><b>▶ Cuộn ${c} [${tapName}]</b> (Lệch ${lechTap.toFixed(2)}%)</span>`:`<b>▶ Cuộn ${c} [${tapName}]</b>`}:<br>${logBlock}`;
             }
         }
         rawDataR1C.coils[c] = coilVals;
@@ -895,15 +895,21 @@ async function luuTuHoaTI() {
         for(let c=1; c<=maxCoils; c++) {
             var tapRaw = document.getElementById(`ti_th_tap_${ph.id}_${c}`).value.trim();
             var tap = escapeHTML(tapRaw);
-            var u1 = document.getElementById(`ti_th_u1_${ph.id}_${c}`).value; var i1 = document.getElementById(`ti_th_i1_${ph.id}_${c}`).value;
-            var u2 = document.getElementById(`ti_th_u2_${ph.id}_${c}`).value; var i2 = document.getElementById(`ti_th_i2_${ph.id}_${c}`).value;
-            var u3 = document.getElementById(`ti_th_u3_${ph.id}_${c}`).value; var i3 = document.getElementById(`ti_th_i3_${ph.id}_${c}`).value;
-            var uk = document.getElementById(`ti_th_uk_${ph.id}_${c}`).value; var ik = document.getElementById(`ti_th_ik_${ph.id}_${c}`).value;
+            var u1 = parseFloat(document.getElementById(`ti_th_u1_${ph.id}_${c}`).value); var i1 = parseFloat(document.getElementById(`ti_th_i1_${ph.id}_${c}`).value);
+            var u2 = parseFloat(document.getElementById(`ti_th_u2_${ph.id}_${c}`).value); var i2 = parseFloat(document.getElementById(`ti_th_i2_${ph.id}_${c}`).value);
+            var u3 = parseFloat(document.getElementById(`ti_th_u3_${ph.id}_${c}`).value); var i3 = parseFloat(document.getElementById(`ti_th_i3_${ph.id}_${c}`).value);
+            var uk = parseFloat(document.getElementById(`ti_th_uk_${ph.id}_${c}`).value); var ik = parseFloat(document.getElementById(`ti_th_ik_${ph.id}_${c}`).value);
             
-            if(tap !== "" && u1 !== "") {
+            if(tap !== "" && !isNaN(u1)) {
                 hasData = true; phaseHasData = true;
-                phaseHtml += `<tr><td>U(V) / I(mA)<br><b style="color:#e32219;">${tap}</b></td><td>${u1}<br><b>${i1}</b></td><td>${u2}<br><b>${i2}</b></td><td>${u3}<br><b>${i3}</b></td><td style="background:#fffaf0;"><span style="color:#d69e2e">Khuỷu</span><br><b>${uk}V / ${ik}mA</b></td></tr>`;
-                phaseLog += `&nbsp;&nbsp;├ <b>Cuộn ${c} [${tap}]</b>: Điểm khuỷu (${uk}V, ${ik}mA)<br>&nbsp;&nbsp;│ &nbsp;&nbsp;└ P1(${u1}V, ${i1}mA) | P2(${u2}V, ${i2}mA) | P3(${u3}V, ${i3}mA)<br>`;
+                
+                var u1_str = !isNaN(u1) ? u1.toFixed(2) : "-"; var i1_str = !isNaN(i1) ? i1.toFixed(2) : "-";
+                var u2_str = !isNaN(u2) ? u2.toFixed(2) : "-"; var i2_str = !isNaN(i2) ? i2.toFixed(2) : "-";
+                var u3_str = !isNaN(u3) ? u3.toFixed(2) : "-"; var i3_str = !isNaN(i3) ? i3.toFixed(2) : "-";
+                var uk_str = !isNaN(uk) ? uk.toFixed(2) : "-"; var ik_str = !isNaN(ik) ? ik.toFixed(2) : "-";
+
+                phaseHtml += `<tr><td>U(V) / I(mA)<br><b style="color:#e32219;">${tap}</b></td><td>${u1_str}<br><b>${i1_str}</b></td><td>${u2_str}<br><b>${i2_str}</b></td><td>${u3_str}<br><b>${i3_str}</b></td><td style="background:#fffaf0;"><span style="color:#d69e2e">Khuỷu</span><br><b>${uk_str}V / ${ik_str}mA</b></td></tr>`;
+                phaseLog += `&nbsp;&nbsp;├ <b>Cuộn ${c} [${tap}]</b>: Điểm khuỷu (${uk_str}V, ${ik_str}mA)<br>&nbsp;&nbsp;│ &nbsp;&nbsp;└ P1(${u1_str}V, ${i1_str}mA) | P2(${u2_str}V, ${i2_str}mA) | P3(${u3_str}V, ${i3_str}mA)<br>`;
             }
         }
         if(phaseHasData) { tbodyHtml += phaseHtml; detailLog += `<br>${ph.name.replace('🟡','').replace('🟢','').replace('🔴','')}<br>` + phaseLog; }
@@ -944,8 +950,8 @@ async function tinhTisoTU() {
                 var isHighError = Math.abs(saiso) > 0.5; if (isHighError) hasAlert = true;
 
                 var style = isHighError ? "background-color: #fff5f5; color: #e53e3e;" : "";
-                tbodyHtml += `<tr><td><b>${pname}</b></td><td>${c.name}</td><td>${c.Kn.toFixed(3)}</td><td style="${style}"><b>${Ktt.toFixed(3)}</b></td><td style="${style}"><span class="${isHighError?'error-badge':'pass-badge'}">${(saiso>0?"+":"")+saiso.toFixed(3)}%</span></td></tr>`;
-                detailLog += `<b>▶ ${pname} - ${c.name}</b> [Đ/M: ${c.Kn.toFixed(3)}]<br>&nbsp;&nbsp;└ K_đo: ${Ktt.toFixed(3)} ${isHighError?`<span class="log-error-text">(Sai số: ${(saiso>0?"+":"")+saiso.toFixed(3)}%)</span>`:`(Sai số: ${(saiso>0?"+":"")+saiso.toFixed(3)}%)`}<br>`;
+                tbodyHtml += `<tr><td><b>${pname}</b></td><td>${c.name}</td><td>${c.Kn.toFixed(2)}</td><td style="${style}"><b>${Ktt.toFixed(2)}</b></td><td style="${style}"><span class="${isHighError?'error-badge':'pass-badge'}">${(saiso>0?"+":"")+saiso.toFixed(2)}%</span></td></tr>`;
+                detailLog += `<b>▶ ${pname} - ${c.name}</b> [Đ/M: ${c.Kn.toFixed(2)}]<br>&nbsp;&nbsp;└ K_đo: ${Ktt.toFixed(2)} ${isHighError?`<span class="log-error-text">(Sai số: ${(saiso>0?"+":"")+saiso.toFixed(2)}%)</span>`:`(Sai số: ${(saiso>0?"+":"")+saiso.toFixed(2)}%)`}<br>`;
             }
         });
     });
@@ -1012,8 +1018,8 @@ async function tinhR1CTU() {
     if(hasAlertR1C) { detailLog = `<span class="log-error-text">▶ CẢNH BÁO: ĐỘ LỆCH R1C VƯỢT 10%</span><br>`; }
 
     phaRows.forEach(row => {
-        tbodyHtml += `<tr><td><b>${row.name}</b></td><td>${row.t}</td><td>${row.k.toFixed(4)}</td><td style="${lechC1>10?"background-color:#fff5f5;color:#e53e3e;":""}"><b>${(!isNaN(row.r1)?row.r1.toFixed(3):"-")}</b></td><td style="${lechC2>10?"background-color:#fff5f5;color:#e53e3e;":""}"><b>${(!isNaN(row.r2)?row.r2.toFixed(3):"-")}</b></td><td style="${lechC3>10?"background-color:#fff5f5;color:#e53e3e;":""}"><b>${(!isNaN(row.r3)?row.r3.toFixed(3):"-")}</b></td></tr>`;
-        detailLog += `<b>▶ ${row.name} (${row.t}°C)</b> - k: ${row.k.toFixed(4)}<br>&nbsp;&nbsp;├ R1: ${lechC1>10?`<span class="log-error-text">${!isNaN(row.r1)?row.r1.toFixed(3):"-"}</span>`:(!isNaN(row.r1)?row.r1.toFixed(3):"-")} mΩ<br>&nbsp;&nbsp;├ R2: ${lechC2>10?`<span class="log-error-text">${!isNaN(row.r2)?row.r2.toFixed(3):"-"}</span>`:(!isNaN(row.r2)?row.r2.toFixed(3):"-")} mΩ<br>&nbsp;&nbsp;└ R3: ${lechC3>10?`<span class="log-error-text">${!isNaN(row.r3)?row.r3.toFixed(3):"-"}</span>`:(!isNaN(row.r3)?row.r3.toFixed(3):"-")} mΩ<br>`;
+        tbodyHtml += `<tr><td><b>${row.name}</b></td><td>${row.t}</td><td>${row.k.toFixed(2)}</td><td style="${lechC1>10?"background-color:#fff5f5;color:#e53e3e;":""}"><b>${(!isNaN(row.r1)?row.r1.toFixed(2):"-")}</b></td><td style="${lechC2>10?"background-color:#fff5f5;color:#e53e3e;":""}"><b>${(!isNaN(row.r2)?row.r2.toFixed(2):"-")}</b></td><td style="${lechC3>10?"background-color:#fff5f5;color:#e53e3e;":""}"><b>${(!isNaN(row.r3)?row.r3.toFixed(2):"-")}</b></td></tr>`;
+        detailLog += `<b>▶ ${row.name} (${row.t}°C)</b> - k: ${row.k.toFixed(2)}<br>&nbsp;&nbsp;├ R1: ${lechC1>10?`<span class="log-error-text">${!isNaN(row.r1)?row.r1.toFixed(2):"-"}</span>`:(!isNaN(row.r1)?row.r1.toFixed(2):"-")} mΩ<br>&nbsp;&nbsp;├ R2: ${lechC2>10?`<span class="log-error-text">${!isNaN(row.r2)?row.r2.toFixed(2):"-"}</span>`:(!isNaN(row.r2)?row.r2.toFixed(2):"-")} mΩ<br>&nbsp;&nbsp;└ R3: ${lechC3>10?`<span class="log-error-text">${!isNaN(row.r3)?row.r3.toFixed(2):"-"}</span>`:(!isNaN(row.r3)?row.r3.toFixed(2):"-")} mΩ<br>`;
     });
 
     var historyDrift = await checkHistoryDrift('tu', tag, rawDataR1C, 'R1C');
@@ -1092,7 +1098,7 @@ function handleXmlTuHoa(event, ph) {
                 if(vValNode && vValNode.textContent.indexOf("IND") === -1) vKnee = parseFloat(vValNode.textContent);
                 if(iValNode && iValNode.textContent.indexOf("IND") === -1) iKnee = parseFloat(iValNode.textContent) * 1000;
                 if(vKnee > 0) document.getElementById('ti_th_uk_' + ph + '_' + c).value = vKnee.toFixed(2);
-                if(iKnee > 0) document.getElementById('ti_th_ik_' + ph + '_' + c).value = iKnee.toFixed(4);
+                if(iKnee > 0) document.getElementById('ti_th_ik_' + ph + '_' + c).value = iKnee.toFixed(2);
                 
                 var points = [];
                 Array.from(targetCard.getElementsByTagName("Results_Item")).forEach(res => {
@@ -1108,9 +1114,9 @@ function handleXmlTuHoa(event, ph) {
                     var p1 = linearPoints[Math.floor(linearPoints.length * 0.25)] || linearPoints[0];
                     var p2 = linearPoints[Math.floor(linearPoints.length * 0.50)] || linearPoints[Math.floor(linearPoints.length/2)];
                     var p3 = linearPoints[Math.floor(linearPoints.length * 0.75)] || linearPoints[linearPoints.length-1];
-                    document.getElementById('ti_th_u1_' + ph + '_' + c).value = p1.v.toFixed(2); document.getElementById('ti_th_i1_' + ph + '_' + c).value = p1.i.toFixed(4);
-                    document.getElementById('ti_th_u2_' + ph + '_' + c).value = p2.v.toFixed(2); document.getElementById('ti_th_i2_' + ph + '_' + c).value = p2.i.toFixed(4);
-                    document.getElementById('ti_th_u3_' + ph + '_' + c).value = p3.v.toFixed(2); document.getElementById('ti_th_i3_' + ph + '_' + c).value = p3.i.toFixed(4);
+                    document.getElementById('ti_th_u1_' + ph + '_' + c).value = p1.v.toFixed(2); document.getElementById('ti_th_i1_' + ph + '_' + c).value = p1.i.toFixed(2);
+                    document.getElementById('ti_th_u2_' + ph + '_' + c).value = p2.v.toFixed(2); document.getElementById('ti_th_i2_' + ph + '_' + c).value = p2.i.toFixed(2);
+                    document.getElementById('ti_th_u3_' + ph + '_' + c).value = p3.v.toFixed(2); document.getElementById('ti_th_i3_' + ph + '_' + c).value = p3.i.toFixed(2);
                 }
             }
             showToast("Đã nhập " + limit + " cuộn Từ Hoá Pha " + ph.toUpperCase() + "!", "success");
