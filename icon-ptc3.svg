@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0a3b82"/>
+  <path d="M276 72L136 280h108l-28 160 160-208H268z" fill="#fbbf24" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+  <text x="256" y="468" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="52">PTC3 CBM</text>
+</svg>

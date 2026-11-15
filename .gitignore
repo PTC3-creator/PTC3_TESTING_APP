@@ -1,0 +1,7 @@
+# Ignore everything except PWA production files
+*
+!.gitignore
+!index.html
+!sw.js
+!manifest.json
+!icon-ptc3.svg

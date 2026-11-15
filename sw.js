@@ -1,19 +1,24 @@
-const CACHE_NAME = 'cbm-ptc3-v1.6';
-const ASSETS_TO_CACHE = [
+const CACHE_NAME = 'cbm-ptc3-v2.2-mba-ctvt';
+const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './image_da12fe.png',
+  './icon-ptc3.svg'
+];
+const OPTIONAL_ASSETS = [
+  './V9.0.html',
   'https://cdn.jsdelivr.net/npm/chart.js',
-  'https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js' // Fix P0: Đã bổ sung thư viện Database vào bộ nhớ Offline
+  'https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js'
 ];
 
-// Cài đặt Service Worker và lưu cache tĩnh
+// Cài đặt Service Worker và lưu cache tĩnh an toàn (không fail toàn bộ nếu 1 CDN chậm)
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('Đang lưu trữ tài nguyên Offline...');
-      return cache.addAll(ASSETS_TO_CACHE);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(CORE_ASSETS);
+      await Promise.allSettled(
+        OPTIONAL_ASSETS.map((url) => cache.add(url).catch((err) => console.warn('Optional cache skipped:', url, err)))
+      );
     })
   );
   self.skipWaiting();
@@ -26,7 +31,6 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         cacheNames.map((cache) => {
           if (cache !== CACHE_NAME) {
-            console.log('Xóa cache cũ:', cache);
             return caches.delete(cache);
           }
         })
@@ -36,17 +40,23 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Chiến lược Caching: "Cache First, falling back to Network"
+// Chiến lược Caching: Cache First cho GET tĩnh, bỏ qua POST/API Google Sheets
 self.addEventListener('fetch', (event) => {
-  if (event.request.url.includes('script.google.com')) {
+  if (event.request.method !== 'GET' || event.request.url.includes('script.google.com')) {
     return;
   }
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
         return cachedResponse;
       }
-      return fetch(event.request);
+      return fetch(event.request).catch(() => {
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+        return new Response('Offline', { status: 503, statusText: 'Offline' });
+      });
     })
   );
 });
