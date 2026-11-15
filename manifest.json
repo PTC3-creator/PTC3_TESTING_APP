@@ -9,15 +9,15 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "icon-ptc3.svg",
+      "src": "logo-ptc3.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-ptc3.svg",
+      "src": "logo-ptc3.png",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ]

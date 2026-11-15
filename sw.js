@@ -1,9 +1,9 @@
-const CACHE_NAME = 'cbm-ptc3-v2.2-mba-ctvt';
+const CACHE_NAME = 'cbm-ptc3-v2.3-mba-ctvt';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-ptc3.svg'
+  './logo-ptc3.png'
 ];
 const OPTIONAL_ASSETS = [
   './V9.0.html',
