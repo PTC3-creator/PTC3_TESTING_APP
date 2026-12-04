@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cbm-ptc3-v2.3-mba-ctvt';
+const CACHE_NAME = 'cbm-ptc3-v3.0-ti-tu';
 const CORE_ASSETS = [
   './',
   './index.html',

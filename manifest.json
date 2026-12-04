@@ -1,7 +1,7 @@
 {
-  "name": "CBM Thí Nghiệm MBA & TI/TU - PTC3 (QĐ 1901/QĐ-EVNNPT)",
-  "short_name": "CBM MBA-TI-TU",
-  "description": "Ứng dụng tính toán, đánh giá tiêu chuẩn thí nghiệm & kiểm định Máy biến áp (MBA), Biến dòng (TI/CT) và Biến điện áp (TU/VT) theo QĐ 1901/QĐ-EVNNPT",
+  "name": "CBM Thí Nghiệm TI & TU - PTC3 (QĐ 1901/QĐ-EVNNPT)",
+  "short_name": "CBM TI-TU",
+  "description": "Ứng dụng tính toán, đánh giá tiêu chuẩn thí nghiệm & CBM Máy biến dòng (TI/CT) và Máy biến điện áp (TU/VT) theo QĐ 1901/QĐ-EVNNPT",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f4f7fa",
