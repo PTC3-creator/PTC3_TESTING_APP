@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cbm-ptc3-v3.0-ti-tu';
+const CACHE_NAME = 'cbm-ptc3-v3.1-ti-tu-2293';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -40,9 +40,27 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Chiến lược Caching: Cache First cho GET tĩnh, bỏ qua POST/API Google Sheets
+// Chiến lược Caching: Network-First cho HTML điều hướng (cập nhật ngay khi có mạng, offline dùng cache), Cache-First cho tài nguyên tĩnh
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || event.request.url.includes('script.google.com')) {
+    return;
+  }
+
+  const reqUrl = new URL(event.request.url);
+  const isHtmlNav = event.request.mode === 'navigate' || reqUrl.pathname.endsWith('.html') || reqUrl.pathname.endsWith('/');
+
+  if (isHtmlNav) {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(event.request).then((res) => res || caches.match('./index.html')))
+    );
     return;
   }
 
@@ -52,9 +70,6 @@ self.addEventListener('fetch', (event) => {
         return cachedResponse;
       }
       return fetch(event.request).catch(() => {
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
         return new Response('Offline', { status: 503, statusText: 'Offline' });
       });
     })

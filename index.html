@@ -151,6 +151,13 @@
         .toolbar-actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
         .btn-sample { background:#ebf8ff; border:1.5px solid #3182ce; color:#2b6cb0; padding:6px 12px; border-radius:6px; font-size:11px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
         .btn-reset-tab { background:#fff5f5; border:1.5px solid #fc8181; color:#c53030; padding:6px 12px; border-radius:6px; font-size:11px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
+        .dropzone-2293 { border: 2px dashed #3182ce; background: #f0f7ff; border-radius: 10px; padding: 18px 14px; text-align: center; cursor: pointer; margin-bottom: 12px; transition: all 0.2s; }
+        .dropzone-2293:hover, .dropzone-2293.dragover { background: #dbeafe; border-color: #0a3b82; }
+        .dut-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; font-size: 12px; }
+        .dut-meta-item { background: #f8fafc; border: 1px solid #cbd5e0; border-radius: 6px; padding: 6px 8px; }
+        .bridge-bar-2293 { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .btn-bridge-ti { background: #2b6cb0; color: white; font-weight: 800; padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer; flex: 1 1 200px; }
+        .btn-bridge-tu { background: #0f766e; color: white; font-weight: 800; padding: 10px 14px; border-radius: 8px; border: none; cursor: pointer; flex: 1 1 200px; }
         
         /* Modal Chart */
         #chartModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
@@ -188,7 +195,7 @@
         @media print {
             body { background: #fff; padding: 0; }
             .card { box-shadow: none; border-top: none; max-width: 100%; padding: 0; }
-            .master-nav-wrapper, .tab-group, .btn-calc, .btn-trend, .btn-sync-group, .btn-danger, .btn-copy-json, .btn-delete-item, .sync-pill, #ios-pwa-popup, #toast-container, .toolbar-actions, .extra-coils-toggle, .btn-xml-import, .btn-cloud-up, .btn-cloud-down { display: none !important; }
+            .master-nav-wrapper, .tab-group, .btn-calc, .btn-trend, .btn-sync-group, .btn-danger, .btn-copy-json, .btn-delete-item, .sync-pill, #ios-pwa-popup, #toast-container, .toolbar-actions, .extra-coils-toggle, .btn-xml-import, .btn-cloud-up, .btn-cloud-down, .dropzone-2293, .bridge-bar-2293 { display: none !important; }
             .result-box, .history-card { display: block !important; break-inside: avoid; }
         }
 
@@ -262,6 +269,7 @@
         <div class="master-tab-group" id="masterNavGroup">
             <button type="button" class="master-tab-btn active" data-action="master-tab" data-type="ti">🔌 MÁY BIẾN DÒNG (TI / CT)</button>
             <button type="button" class="master-tab-btn" data-action="master-tab" data-type="tu">⚡ MÁY BIẾN ĐIỆN ÁP (TU / VT)</button>
+            <button type="button" class="master-tab-btn" data-action="master-tab" data-type="h2293">🧰 MÁY ĐO 2293-HAEFELY</button>
             <button type="button" class="master-tab-btn" data-action="master-tab" data-type="std">📖 TRA CỨU QĐ 1901 (TI & TU)</button>
         </div>
     </div>
@@ -315,6 +323,7 @@
             </div>
             <div class="toolbar-actions">
                 <button type="button" class="btn-sample" onclick="fillTiSampleData('tsb')">📥 Nạp mẫu thử TSB TI</button>
+                <input type="file" id="file_2293_ti_tsb" accept=".csv,.txt" style="display:none;" onchange="import2293CsvFileToModule(event, 'ti', 'tsb')"><button type="button" class="btn-xml-import" onclick="document.getElementById('file_2293_ti_tsb').click()">📁 Nạp CSV 2293</button>
                 <button type="button" class="btn-reset-tab" onclick="resetTabInputs('ti_tab1')">🧹 Xóa trắng số liệu</button>
             </div>
             <label class="extra-coils-toggle" style="background: #e6fffa; border-color: #319795; color: #285e61;"><input type="checkbox" id="ti_full_taps" onchange="toggleFullTapsTI(this.checked)"> 🛠️ BẬT CHẾ ĐỘ ĐO NGHIỆM THU (5 Phân Dòng)</label>
@@ -332,6 +341,7 @@
         <div id="ti_tab2" class="tab-content ti-tab-content">
             <div class="toolbar-actions">
                 <button type="button" class="btn-sample" onclick="fillTiSampleData('r1c')">📥 Nạp mẫu thử R1C TI</button>
+                <input type="file" id="file_2293_ti_r1c" accept=".csv,.txt" style="display:none;" onchange="import2293CsvFileToModule(event, 'ti', 'r1c')"><button type="button" class="btn-xml-import" onclick="document.getElementById('file_2293_ti_r1c').click()">📁 Nạp CSV 2293</button>
                 <button type="button" class="btn-reset-tab" onclick="resetTabInputs('ti_tab2')">🧹 Xóa trắng số liệu</button>
             </div>
             <div class="form-group" style="background: #e2e8f0; padding: 12px; border-radius: 8px;">
@@ -516,6 +526,7 @@
                         <button type="button" class="btn-sample" onclick="fillTuSampleReportData()">
                             <span>📥 Nạp số liệu mẫu từ Biên bản (999.68...)</span>
                         </button>
+                        <input type="file" id="file_2293_tu_tsb" accept=".csv,.txt" style="display:none;" onchange="import2293CsvFileToModule(event, 'tu', 'tsb')"><button type="button" class="btn-xml-import" onclick="document.getElementById('file_2293_tu_tsb').click()">📁 Nạp CSV 2293</button>
                         <button type="button" class="btn-reset-tab" onclick="resetTabInputs('tu_tab1')">🧹 Xóa trắng số liệu</button>
                     </div>
                 </div>
@@ -624,6 +635,7 @@
         <div id="tu_tab2" class="tab-content tu-tab-content">
             <div class="toolbar-actions">
                 <button type="button" class="btn-sample" onclick="fillTuSampleR1cData()">📥 Nạp mẫu thử R1C TU</button>
+                <input type="file" id="file_2293_tu_r1c" accept=".csv,.txt" style="display:none;" onchange="import2293CsvFileToModule(event, 'tu', 'r1c')"><button type="button" class="btn-xml-import" onclick="document.getElementById('file_2293_tu_r1c').click()">📁 Nạp CSV 2293</button>
                 <button type="button" class="btn-reset-tab" onclick="resetTabInputs('tu_tab2')">🧹 Xóa trắng số liệu</button>
             </div>
             <div class="form-group" style="background: #e2e8f0; padding: 12px; border-radius: 8px;">
@@ -658,6 +670,219 @@
             <input type="text" id="tu_history_filter" oninput="hienThiNhatKy('tu')" placeholder="🔍 Lọc nhanh lịch sử theo thiết bị, trạm, hạng mục..." style="margin-top:10px; margin-bottom:8px; background:#fff;">
             <div id="tu_history_list" class="history-card"></div>
             <button class="btn-danger" onclick="xoaNhatKy('tu')">XÓA TOÀN BỘ LỊCH SỬ TU</button>
+        </div>
+    </div>
+
+
+    <!-- ======================================================== -->
+    <!-- MÁY ĐO 2293-HAEFELY TEST AG (WINDING ANALYZER WA 2293) -->
+    <!-- ======================================================== -->
+    <div id="master-h2293" class="master-content">
+        <div class="form-group" style="background: #e2e8f0; padding: 12px; border-radius: 8px; margin-bottom: 14px; border-left: 5px solid #0a3b82;">
+            <div class="grid-2col-input" style="margin-bottom: 8px;">
+                <div><label for="h2293_equip_global" style="font-size: 13px; margin-bottom: 4px;">🏷️ THIẾT BỊ:</label><input type="text" id="h2293_equip_global" placeholder="VD: TI 431 / TU 171 / Thiết bị đo 2293" style="font-weight: bold; font-size: 14px; color: #0a3b82; background: #fff;"></div>
+                <div><label for="h2293_station_global" style="font-size: 13px; margin-bottom: 4px;">📍 TRẠM:</label><input type="text" id="h2293_station_global" list="danhSachTram" placeholder="Chọn hoặc nhập trạm..." style="font-weight: bold; font-size: 14px; color: #0a3b82; background: #fff;"></div>
+            </div>
+            <button type="button" class="btn-trend" onclick="showTrendChart('h2293')">📈 XEM BIỂU ĐỒ XU HƯỚNG CBM (MÁY 2293)</button>
+        </div>
+
+        <div class="tab-group">
+            <button type="button" class="tab-btn h2293-tab-btn active" onclick="switchSubTab('h2293', 'h2293_tab1')">1. Đọc &amp; Phân Tích File Đo (.CSV / .BIN)</button>
+            <button type="button" class="tab-btn h2293-tab-btn" onclick="switchSubTab('h2293', 'h2293_tab2')">2. Lịch Sử &amp; Báo Cáo Máy 2293</button>
+        </div>
+
+        <!-- H2293 TAB 1: ĐỌC & PHÂN TÍCH FILE -->
+        <div id="h2293_tab1" class="tab-content h2293-tab-content active">
+            <div id="h2293_dropzone" class="dropzone-2293" onclick="document.getElementById('h2293_file_input').click()" ondragover="event.preventDefault(); this.classList.add('dragover');" ondragleave="this.classList.remove('dragover');" ondrop="handle2293Drop(event)">
+                <div style="font-size:13px; font-weight:800; color:#0a3b82; margin-bottom:4px;">📂 CHỌN HOẶC KÉO-THẢ FILE KẾT QUẢ MÁY 2293-HAEFELY (.CSV &amp; .BIN)</div>
+                <div style="font-size:11px; color:#4a5568; line-height:1.4;">Lấy trực tiếp từ USB (<code>\Storage Card\Test</code>) hoặc Web Server LAN (<code>http://192.168.1.100</code>)</div>
+                <div id="h2293_file_status" style="margin-top:6px; font-size:12px; color:#2b6cb0; font-weight:700;">Chưa nạp file kết quả đo (Hỗ trợ chọn đồng thời cả 2 file .CSV và .BIN của cùng phép đo DRM)</div>
+            </div>
+            <input type="file" id="h2293_file_input" accept=".csv,.bin,.dat,.txt" multiple style="display:none;" onchange="handle2293Files(event)">
+
+            <div class="toolbar-actions">
+                <button type="button" class="btn-sample" onclick="load2293Sample('ti')">📥 Mẫu 1: TI 220kV (CSV)</button>
+                <button type="button" class="btn-sample" onclick="load2293Sample('tu')">📥 Mẫu 2: TU 110kV (CSV)</button>
+                <button type="button" class="btn-sample" onclick="load2293Sample('drm')">📥 Mẫu 3: Full 2293 + DRM (.CSV+.BIN)</button>
+                <button type="button" class="btn-sample" style="background:#f0fdf4; border-color:#16a34a; color:#166534;" onclick="download2293SampleFiles()">💾 Tải File Mẫu 2293</button>
+                <button type="button" class="btn-reset-tab" onclick="clear2293Workspace()">🧹 Xóa trắng</button>
+            </div>
+
+            <div class="pha-card">
+                <div class="pha-title"><span>⚙️ CẤU HÌNH TIÊU CHUẨN ĐÁNH GIÁ QĐ 1901/QĐ-EVNNPT</span></div>
+                <div class="grid-2col-input">
+                    <div>
+                        <label for="h2293_target_mode" style="font-size:12px; color:#0a3b82;">🔌 Đối tượng đánh giá:</label>
+                        <select id="h2293_target_mode" onchange="reEvaluate2293Current()" style="background:#fff; font-weight:700; color:#1a365d;">
+                            <option value="auto" selected>Tự động nhận diện (TI / TU / Cuộn dây)</option>
+                            <option value="ti">TI / CT - Máy biến dòng (Điều 10 QĐ 1901)</option>
+                            <option value="tu">TU / VT - Máy biến điện áp (Điều 11 QĐ 1901)</option>
+                            <option value="winding">Cuộn dây 3 pha cân bằng (ΔR ≤ 2%, |δ| ≤ 0.5%)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:12px; color:#0a3b82;">📐 Vật liệu quy đổi 75°C (Hằng số T):</label>
+                        <div class="radio-tile-group">
+                            <div class="radio-tile"><input type="radio" name="h2293_material" id="h2293_mat_cu" value="234.5" checked onchange="reEvaluate2293Current()"><label for="h2293_mat_cu">Đồng (Cu - 234.5)</label></div>
+                            <div class="radio-tile"><input type="radio" name="h2293_material" id="h2293_mat_al" value="225" onchange="reEvaluate2293Current()"><label for="h2293_mat_al">Nhôm (Al - 225)</label></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid-3col-input" style="margin-top:8px;">
+                    <div>
+                        <label for="h2293_ratio_limit" style="font-size:12px; color:#0a3b82;">🎯 Giới hạn sai số TSB:</label>
+                        <select id="h2293_ratio_limit" onchange="reEvaluate2293Current()" style="background:#fff; font-weight:700; color:#1a365d;">
+                            <option value="0.5" selected>±0.5% (Đo lường chuẩn QĐ 1901)</option>
+                            <option value="0.2">±0.2% (Đo đếm 0.2 / 0.2S)</option>
+                            <option value="1.0">±1.0% (Bảo vệ 5P / 10P)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="h2293_r1c_limit" style="font-size:12px; color:#0a3b82;">📏 Giới hạn lệch pha R1C:</label>
+                        <select id="h2293_r1c_limit" onchange="reEvaluate2293Current()" style="background:#fff; font-weight:700; color:#1a365d;">
+                            <option value="10.0" selected>≤ 10.0% (TI/TU Điều 10, 11)</option>
+                            <option value="2.0">≤ 2.0% (Cuộn dây cân bằng)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="h2293_r1c_baseline" style="font-size:12px; color:#0a3b82;">📐 R1C gốc xuất xưởng @75°C (Ω, lệch >5%):</label>
+                        <input type="number" inputmode="decimal" step="any" id="h2293_r1c_baseline" placeholder="VD: 0.484 (Ω @75°C)" oninput="reEvaluate2293Current()" style="background:#fff; font-weight:700;">
+                    </div>
+                </div>
+            </div>
+
+            <div id="h2293_results_wrapper" class="result-box">
+                <div id="h2293_overall_alert" class="alert-banner"></div>
+
+                <div class="bridge-bar-2293">
+                    <button type="button" id="btn_push_2293_ti" class="btn-bridge-ti" onclick="push2293ToTI()">📲 Đẩy sang Tab TI (CT)</button>
+                    <button type="button" id="btn_push_2293_tu" class="btn-bridge-tu" onclick="push2293ToTU()">📲 Đẩy sang Tab TU (VT)</button>
+                    <button type="button" id="btn_save_2293_db" class="btn-calc" style="margin-top:0;" onclick="luuKetQua2293()">💾 LƯU BIÊN BẢN MÁY 2293 VÀO CSDL CBM</button>
+                </div>
+
+                <!-- Card 1: Thông tin DUT -->
+                <div id="h2293_dut_card" class="pha-card">
+                    <div class="pha-title"><span>📋 THÔNG TIN ĐỐI TƯỢNG ĐO (DUT) &amp; MÁY WA 2293</span></div>
+                    <div id="h2293_dut_body"></div>
+                </div>
+
+                <!-- Card 2: R1C -->
+                <div id="h2293_sec_res" class="pha-card" style="display:none;">
+                    <div class="pha-title"><span>📐 1. ĐIỆN TRỞ MỘT CHIỀU CUỘN DÂY (R1C QUY ĐỔI 75°C)</span></div>
+                    <div class="table-responsive">
+                        <table class="table-result">
+                            <thead>
+                                <tr>
+                                    <th>Cuộn / Nấc</th>
+                                    <th>I đo (A)</th>
+                                    <th>t đo (°C)</th>
+                                    <th>Pha A @75°C (Ω)</th>
+                                    <th>Pha B @75°C (Ω)</th>
+                                    <th>Pha C @75°C (Ω)</th>
+                                    <th>Độ lệch ΔR (%)</th>
+                                    <th>Đánh giá</th>
+                                </tr>
+                            </thead>
+                            <tbody id="h2293_res_tbody"></tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top:10px;"><canvas id="h2293ResChart" height="170"></canvas></div>
+                </div>
+
+                <!-- Card 3: Turns Ratio -->
+                <div id="h2293_sec_ratio" class="pha-card" style="display:none;">
+                    <div class="pha-title"><span>⚡ 2. TỈ SỐ BIẾN, SAI SỐ &amp; CỰC TÍNH PHA (TURNS RATIO)</span></div>
+                    <div class="table-responsive">
+                        <table class="table-result">
+                            <thead>
+                                <tr>
+                                    <th>Tổ hợp / Nấc</th>
+                                    <th>Đấu nối</th>
+                                    <th>Tỉ số danh định</th>
+                                    <th>Tỉ số đo (V)</th>
+                                    <th>Sai số δ (%)</th>
+                                    <th>Góc pha (°) / Cực tính</th>
+                                    <th>I từ hóa (mA)</th>
+                                    <th>Đánh giá</th>
+                                </tr>
+                            </thead>
+                            <tbody id="h2293_ratio_tbody"></tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top:10px;"><canvas id="h2293RatioChart" height="170"></canvas></div>
+                </div>
+
+                <!-- Card 4: DRM -->
+                <div id="h2293_sec_drm" class="pha-card" style="display:none;">
+                    <div class="pha-title"><span>📈 3. ĐIỆN TRỞ ĐỘNG BỘ ĐIỀU ÁP DƯỚI TẢI (TAP CHANGER DRM)</span></div>
+                    <div class="table-responsive">
+                        <table class="table-result">
+                            <thead>
+                                <tr>
+                                    <th>Chuyển nấc</th>
+                                    <th>Pha</th>
+                                    <th>R trước (Ω)</th>
+                                    <th>R sau (Ω)</th>
+                                    <th>tFall (ms)</th>
+                                    <th>tRise (ms)</th>
+                                    <th>ΔI (A)</th>
+                                    <th>Đánh giá</th>
+                                </tr>
+                            </thead>
+                            <tbody id="h2293_drm_tbody"></tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <label for="h2293_drm_metric_sel" style="font-size:12px; color:#0a3b82;">📊 Thông số hiển thị biểu đồ tổng hợp DRM:</label>
+                        <select id="h2293_drm_metric_sel" onchange="render2293DrmSummaryChart()" style="background:#fff; font-weight:700; margin-bottom:8px;">
+                            <option value="tFall" selected>Thời gian suy giảm tFall (ms)</option>
+                            <option value="tRise">Thời gian phục hồi tRise (ms)</option>
+                            <option value="deltaI">Độ sụt dòng ΔI (A)</option>
+                            <option value="rBefore">Điện trở trước chuyển nấc R_before (Ω)</option>
+                            <option value="rAfter">Điện trở sau chuyển nấc R_after (Ω)</option>
+                        </select>
+                        <canvas id="h2293DrmSummaryChart" height="170"></canvas>
+                    </div>
+                    <div id="h2293_drm_wave_box" style="display:none; margin-top:12px; padding-top:10px; border-top:2px dashed #cbd5e0;">
+                        <div class="grid-2col-input">
+                            <div>
+                                <label for="h2293_drm_tap_sel" style="font-size:12px; color:#0a3b82;">🔀 Chọn phép chuyển nấc (.BIN):</label>
+                                <select id="h2293_drm_tap_sel" onchange="render2293DrmWaveChart()" style="background:#fff; font-weight:700;"></select>
+                            </div>
+                            <div>
+                                <label for="h2293_drm_mag_sel" style="font-size:12px; color:#0a3b82;">📉 Đại lượng sóng DRM:</label>
+                                <select id="h2293_drm_mag_sel" onchange="render2293DrmWaveChart()" style="background:#fff; font-weight:700;">
+                                    <option value="current" selected>Dòng điện I(t) [A]</option>
+                                    <option value="voltage">Điện áp U(t) [V]</option>
+                                    <option value="resistance">Điện trở động R(t) [Ω]</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="h2293_drm_wave_stats" style="font-size:12px; margin:8px 0; padding:8px; background:#f8fafc; border-radius:6px; border:1px solid #e2e8f0;"></div>
+                        <canvas id="h2293DrmWaveChart" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Card 5: Chẩn đoán mở rộng -->
+                <div id="h2293_sec_extra" class="pha-card" style="display:none;">
+                    <div class="pha-title"><span>🔬 4. CÁC HẠNG MỤC CHẨN ĐOÁN MỞ RỘNG (MAG. BALANCE / Zk / VECTOR GROUP / DEMAG)</span></div>
+                    <div id="h2293_extra_body"></div>
+                </div>
+
+                <button type="button" class="btn-copy-json" onclick="copyKetQuaJson('h2293', 'h2293')">📋 COPY JSON KẾT QUẢ MÁY 2293</button>
+            </div>
+        </div>
+
+        <!-- H2293 TAB 2: LỊCH SỬ & BÁO CÁO -->
+        <div id="h2293_tab2" class="tab-content h2293-tab-content">
+            <div style="font-weight: 800; color: #0a3b82; margin-bottom: 10px; font-size: 15px;">LỊCH SỬ ĐO MÁY 2293-HAEFELY</div>
+            <button type="button" class="btn-cloud-up" onclick="dongBoCloudUp('H2293', this)">☁️ ĐỒNG BỘ LÊN CLOUD (SHEETS)</button>
+            <button type="button" class="btn-cloud-down" onclick="dongBoCloudDown('H2293', this)">📥 TẢI DỮ LIỆU XUỐNG TỪ CLOUD</button>
+            <div class="btn-sync-group"><button type="button" class="btn-excel" onclick="xuatExcelCSV('h2293')">XUẤT BÁO CÁO EXCEL</button><button type="button" class="btn-backup" style="background:#2b6cb0;" onclick="window.print()">🖨️ IN / XUẤT PDF</button></div>
+            <div class="btn-sync-group" style="margin-top: 8px;"><input type="file" id="import_h2293_file" style="display:none" accept=".json" onchange="nhapDulieutuJSON(event, 'h2293')"><button type="button" class="btn-import" onclick="document.getElementById('import_h2293_file').click()">NẠP JSON</button><button type="button" class="btn-backup" onclick="saulapBackupJSON('h2293')">LƯU BACKUP JSON</button></div>
+            <input type="text" id="h2293_history_filter" oninput="hienThiNhatKy('h2293')" placeholder="🔍 Lọc nhanh lịch sử máy 2293..." style="margin-top:10px; margin-bottom:8px; background:#fff;">
+            <div id="h2293_history_list" class="history-card"></div>
+            <button type="button" class="btn-danger" onclick="xoaNhatKy('h2293')">XÓA TOÀN BỘ LỊCH SỬ MÁY 2293</button>
         </div>
     </div>
 
@@ -773,6 +998,41 @@
                             <td><b>Sai số TSB &amp; Quy tắc kiểm tra hiện trường</b></td>
                             <td>&bull; TI: <b>&delta;% = (I<sub>p_đo</sub> - I<sub>p_danh_định</sub>) / I<sub>p_danh_định</sub> &times; 100%</b><br>&bull; TU: <b>&Delta;% = (X<sub>2</sub> - X<sub>1</sub>) / X<sub>1</sub> &times; 100%</b></td>
                             <td>&bull; <b>Cảnh báo sớm CBM:</b> Sai số đạt &ge; 80% ngưỡng giới hạn (VD: &ge; 0.4% với ngưỡng &plusmn;0.5%) hoặc đường U-I có dấu hiệu bão hòa sớm.<br>&bull; <b>Cảnh báo đỏ:</b> Vượt ngưỡng cấp chính xác hoặc ngược cực tính.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Box 5: Hướng dẫn kết nối & đọc file kết quả máy đo 2293-HAEFELY TEST AG -->
+            <div class="std-box" data-keywords="2293 haefely tettex winding analyzer csv bin drm ket noi usb 192.168.1.100 r1c tsb ct pt kelvin">
+                <div class="std-header">🧰 5. HƯỚNG DẪN KẾT NỐI &amp; ĐỌC FILE KẾT QUẢ MÁY ĐO 2293-HAEFELY TEST AG</div>
+                <table class="std-table">
+                    <thead><tr><th>Hạng mục thao tác</th><th>Hướng dẫn chi tiết trên máy WA 2293</th><th>Lưu ý kỹ thuật &amp; An toàn</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Xuất file qua USB</b></td>
+                            <td>Cắm USB vào cổng USB trên mặt máy WA 2293, vào mục lưu trữ / xuất dữ liệu tại đường dẫn <code>\Storage Card\Test</code> để chép các file kết quả ra máy tính / điện thoại.</td>
+                            <td>Không rút USB khi máy đang ghi file <code>.csv</code> hoặc file sóng <code>.bin</code>.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Truy cập Web Server LAN</b></td>
+                            <td>Kết nối cáp mạng LAN từ máy tính đến cổng Ethernet của máy WA 2293 và truy cập địa chỉ mặc định: <code>http://192.168.1.100</code> trên trình duyệt.</td>
+                            <td>Đặt IP tĩnh cùng dải <code>192.168.1.x</code> (khác <code>.100</code>) trên máy tính nếu không dùng DHCP.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Cấu hình xuất file (.CSV &amp; .BIN)</b></td>
+                            <td>Khi Export trên máy 2293, tích chọn đầy đủ cả <b>DUT Data</b> và <b>Test Results</b> để xuất đủ file dữ liệu <code>.csv</code> và file sóng nhị phân DRM <code>.bin</code> (tần số lấy mẫu <b>6.5 kHz / 3250 mẫu</b>).</td>
+                            <td>Có thể chọn đồng thời cả 2 file <code>.csv</code> và <code>.bin</code> cùng lúc vào vùng kéo-thả của tab Máy 2293.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Đấu dây đo Kelvin 4 dây (CT / PT)</b></td>
+                            <td>Sử dụng bộ dây đo 4 cực riêng biệt dòng và áp (<code>I+ / U+</code> và <code>I- / U-</code>) ở chế độ <b>CT / PT</b>, kẹp hàm áp (<code>U+ / U-</code>) nằm phía trong kẹp dòng (<code>I+ / U+</code>) sát đầu cực cuộn dây.</td>
+                            <td>Đảm bảo tiếp xúc sạch, kẹp chắc chắn để loại trừ điện trở dây đo và điện trở tiếp xúc khi đo R<sub>1C</sub> m&Omega;.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Nguyên tắc an toàn xả dòng điện cảm</b></td>
+                            <td>Sau khi đo điện trở 1 chiều R<sub>1C</sub>, chờ máy 2293 hoàn tất chu trình <b>Discharge (Xả dòng)</b> và đèn cảnh báo dòng tắt hẳn mới được tháo kẹp đo.</td>
+                            <td>Tuyệt đối không tháo dây đo khi dòng điện cảm chưa xả hết để tránh hồ quang gây hỏng thiết bị &amp; mất an toàn.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -1170,8 +1430,8 @@ function switchSubTab(masterType, tabId) {
     const content = document.getElementById(tabId);
     if (content) content.classList.add('active');
     
-    // Nếu chuyển vào tab lịch sử thì tự động load lịch sử (chỉ TI_tab5, TU_tab4)
-    if (tabId.indexOf('history') !== -1 || tabId === 'ti_tab5' || tabId === 'tu_tab4') {
+    // Nếu chuyển vào tab lịch sử thì tự động load lịch sử (TI_tab5, TU_tab4, H2293_tab2)
+    if (tabId.indexOf('history') !== -1 || tabId === 'ti_tab5' || tabId === 'tu_tab4' || tabId === 'h2293_tab2') {
         hienThiNhatKy(masterType);
     }
 }
@@ -1222,7 +1482,7 @@ async function updateSyncStatusPill() {
 
     const isOnline = navigator.onLine;
     let pendingCount = 0;
-    const types = ['ti', 'tu'];
+    const types = ['ti', 'tu', 'h2293'];
 
     try {
         for (const t of types) {
@@ -2057,6 +2317,2364 @@ function filterStandards(query) {
     });
 }
 
+// ============================================================================
+// MODULE PHÂN TÍCH CHUYÊN SÂU MÁY ĐO HAEFELY WA 2293 (CSV & DRM .BIN)
+// Chuẩn QĐ 1901/QĐ-EVNNPT & Cấu trúc xuất dữ liệu 2293-HAEFELY TEST AG
+// ============================================================================
+
+var current2293State = {
+    csvData: null,
+    binData: null,
+    evalResult: null,
+    csvFileName: '',
+    binFileName: ''
+};
+
+var h2293Charts = {
+    res: null,
+    ratio: null,
+    drmSummary: null,
+    drmWave: null
+};
+
+// ----------------------------------------------------------------------------
+// 1. GIẢI MÃ BUFFER & PHÂN TÍCH FILE CSV HAEFELY WA 2293
+// ----------------------------------------------------------------------------
+
+function decode2293BufferToText(buf) {
+    if (!buf) return '';
+    var bytes = (buf instanceof Uint8Array) ? buf : new Uint8Array(buf);
+    try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    } catch (e) {
+        var out = '';
+        for (var i = 0; i < bytes.length; i++) {
+            var b = bytes[i];
+            if (b === 0xF8 || b === 0xB0) out += '°';
+            else if (b === 0xEA) out += 'Ω';
+            else if (b === 0xE6) out += 'µ';
+            else out += String.fromCharCode(b);
+        }
+        return out;
+    }
+}
+
+function split2293CsvLogicalLines(text) {
+    var lines = [];
+    var cur = '';
+    var inQuotes = false;
+    for (var i = 0; i < text.length; i++) {
+        var ch = text[i];
+        if (ch === '"') {
+            if (inQuotes && i + 1 < text.length && text[i + 1] === '"') {
+                cur += '""';
+                i++;
+            } else {
+                inQuotes = !inQuotes;
+                cur += ch;
+            }
+        } else if ((ch === '\r' || ch === '\n') && !inQuotes) {
+            if (ch === '\r' && i + 1 < text.length && text[i + 1] === '\n') i++;
+            lines.push(cur);
+            cur = '';
+        } else {
+            cur += ch;
+        }
+    }
+    if (cur.length > 0) lines.push(cur);
+    return lines;
+}
+
+function countDelimOutsideQuotes(line, delim) {
+    var count = 0;
+    var inQuotes = false;
+    for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === '"') {
+            if (inQuotes && i + 1 < line.length && line[i + 1] === '"') i++;
+            else inQuotes = !inQuotes;
+        } else if (!inQuotes && ch === delim) {
+            count++;
+        }
+    }
+    return count;
+}
+
+function detect2293CsvDelimiter(lines) {
+    var score = { '\t': 0, ';': 0, ',': 0 };
+    var maxSample = Math.min(lines.length, 60);
+    for (var i = 0; i < maxSample; i++) {
+        var line = lines[i];
+        if (!line || !line.trim()) continue;
+        score['\t'] += countDelimOutsideQuotes(line, '\t');
+        score[';'] += countDelimOutsideQuotes(line, ';');
+        score[','] += countDelimOutsideQuotes(line, ',');
+    }
+    if (score['\t'] >= score[';'] && score['\t'] >= score[','] && score['\t'] > 0) return '\t';
+    if (score[';'] > score[','] && score[';'] > 0) return ';';
+    return ',';
+}
+
+function tokenize2293Line(line, defaultDelim) {
+    if (!line) return [];
+    var delim = defaultDelim || ',';
+    if (countDelimOutsideQuotes(line, delim) === 0) {
+        if (countDelimOutsideQuotes(line, '\t') > 0) delim = '\t';
+        else if (countDelimOutsideQuotes(line, ';') > 0) delim = ';';
+        else if (countDelimOutsideQuotes(line, ',') > 0) delim = ',';
+    }
+    var cols = [];
+    var cur = '';
+    var inQuotes = false;
+    for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === '"') {
+            if (inQuotes && i + 1 < line.length && line[i + 1] === '"') {
+                cur += '"';
+                i++;
+            } else {
+                inQuotes = !inQuotes;
+            }
+        } else if (!inQuotes && ch === delim) {
+            cols.push(cur.trim());
+            cur = '';
+        } else {
+            cur += ch;
+        }
+    }
+    cols.push(cur.trim());
+    return cols;
+}
+
+function parse2293Number(raw) {
+    if (raw === null || raw === undefined) return NaN;
+    var s = String(raw).trim();
+    if (!s || s === '-' || s === '--' || s === '---' || /^n\/?a$/i.test(s) || /ind/i.test(s)) return NaN;
+    s = s.replace(/['\u00A0\s]/g, '');
+    var m = s.match(/[+-]?\d[\d.,]*(?:[eE][+-]?\d+)?/);
+    if (!m) return NaN;
+    var numStr = m[0];
+    var hasDot = numStr.indexOf('.') !== -1;
+    var hasComma = numStr.indexOf(',') !== -1;
+    if (hasDot && hasComma) {
+        if (numStr.lastIndexOf('.') > numStr.lastIndexOf(',')) {
+            numStr = numStr.replace(/,/g, '');
+        } else {
+            numStr = numStr.replace(/\./g, '').replace(/,/g, '.');
+        }
+    } else if (hasComma) {
+        numStr = numStr.replace(/,/g, '.');
+    }
+    var val = parseFloat(numStr);
+    return isFinite(val) ? val : NaN;
+}
+
+function parse2293ResistanceOhm(raw, headerText) {
+    var val = parse2293Number(raw);
+    if (isNaN(val)) return NaN;
+    var rawStr = String(raw || '');
+    var hdrStr = String(headerText || '');
+
+    var detectScale = function(txt) {
+        if (/[uµ]\s*(?:ω|ohm)/i.test(txt)) return 1e-6;
+        if (/m\s*(?:ω|ohm)/i.test(txt)) return 1e-3;
+        if (/k\s*(?:ω|ohm)/i.test(txt)) return 1e3;
+        if (/(?:ω|ohm)/i.test(txt)) return 1;
+        return null;
+    };
+
+    var scale = detectScale(rawStr);
+    if (scale === null) scale = detectScale(hdrStr);
+    if (scale === null) scale = 1;
+    return val * scale;
+}
+
+function infer2293PhaseFromToken(tok) {
+    if (!tok) return null;
+    var t = String(tok).trim();
+    var upper = t.toUpperCase();
+
+    if (/^PHASE\s*1$/i.test(upper) || /^[A1]U?[-_/]?(?:N|0|B|V|2U)?$/i.test(upper)) {
+        if (/^([A])[-\s_/]/.test(upper) || upper === 'A' || upper === '1U' || upper === 'U' || /^U[-_/]/.test(upper) || /^1U[-_/]/.test(upper) || /^PHASE\s*1$/i.test(upper)) return 'A';
+    }
+    if (/^(?:PHASE\s*([123]))$/i.test(upper)) {
+        var n = RegExp.$1;
+        return n === '1' ? 'A' : (n === '2' ? 'B' : 'C');
+    }
+    // Check explicit phase tokens like A-N, B-N, C-N, a-n, U-N, V-N, W-N, 1U-1N, A, B, C, U, V, W
+    var m = upper.match(/^(?:[123])?([ABCUVW])(?:[-_/](?:[123]?[ABCNUVW0]))?$/);
+    if (m) {
+        var ch = m[1];
+        if (ch === 'A' || ch === 'U') return 'A';
+        if (ch === 'B' || ch === 'V') return 'B';
+        if (ch === 'C' || ch === 'W') return 'C';
+    }
+    return null;
+}
+
+function parse2293Description(desc, seqTracker) {
+    var clean = String(desc || '').trim();
+    var parts = clean.split('/').map(function(p) { return p.trim(); }).filter(function(p) { return p !== ''; });
+    var winding = 'Winding';
+    var tap = '1';
+    var phase = null;
+
+    if (parts.length >= 3) {
+        winding = parts[0];
+        tap = parts[1];
+        phase = infer2293PhaseFromToken(parts[parts.length - 1]);
+        if (!phase) {
+            for (var i = parts.length - 1; i >= 0; i--) {
+                phase = infer2293PhaseFromToken(parts[i]);
+                if (phase) break;
+            }
+        }
+    } else if (parts.length === 2) {
+        var pLast = infer2293PhaseFromToken(parts[1]);
+        if (pLast) {
+            winding = parts[0];
+            phase = pLast;
+        } else {
+            winding = parts[0];
+            tap = parts[1];
+        }
+    } else if (parts.length === 1) {
+        var tok = parts[0];
+        var mClassic = tok.match(/^(\d+)R$/i);
+        if (mClassic) {
+            tap = mClassic[1];
+        } else {
+            var pSingle = infer2293PhaseFromToken(tok);
+            if (pSingle) phase = pSingle;
+            else tap = tok;
+        }
+    }
+
+    if (!phase && seqTracker) {
+        var key = winding + '||' + tap;
+        var count = seqTracker[key] || 0;
+        phase = ['A', 'B', 'C'][count % 3];
+        seqTracker[key] = count + 1;
+    }
+
+    return { winding: winding, tap: tap, phase: phase || 'A' };
+}
+
+function find2293ColIndex(headers, patterns, fallback) {
+    for (var p = 0; p < patterns.length; p++) {
+        for (var i = 0; i < headers.length; i++) {
+            if (patterns[p].test(headers[i] || '')) return i;
+        }
+    }
+    return fallback;
+}
+
+function is2293UnitRow(cols) {
+    if (!cols || cols.length === 0) return false;
+    var nonEmpty = cols.filter(function(c) { return c !== ''; });
+    if (nonEmpty.length === 0) return false;
+    var unitCount = 0;
+    for (var i = 0; i < nonEmpty.length; i++) {
+        if (/^\[.*\]$|^(?:s|ms|a|ma|v|kv|ω|mω|uω|µω|ohm|mohm|°c|c|%|deg|hz)$/i.test(nonEmpty[i])) {
+            unitCount++;
+        }
+    }
+    return unitCount >= Math.max(1, Math.floor(nonEmpty.length / 2));
+}
+
+function parseHaefely2293CSV(csvText, fileName) {
+    var cleanText = String(csvText || '').replace(/^\uFEFF/, '');
+    var logicalLines = split2293CsvLogicalLines(cleanText);
+    var delim = detect2293CsvDelimiter(logicalLines);
+    var rows = logicalLines.map(function(line) { return tokenize2293Line(line, delim); });
+
+    var result = {
+        meta: {
+            fileName: fileName || '',
+            docName: '',
+            testDate: '',
+            deviceSN: '',
+            firmware: ''
+        },
+        dut: {
+            serialNumber: '',
+            type: '',
+            manufacturer: '',
+            workingOrder: '',
+            ratedPower: '',
+            frequency: '',
+            notes: ''
+        },
+        specs: [],
+        vectorGroupFull: '',
+        taps: [],
+        correctionTemp: null,
+        resistance: [],
+        turnsRatio: [],
+        drmSummary: [],
+        magneticBalance: [],
+        shortCircuitImp: [],
+        vectorGroup: [],
+        demag: []
+    };
+
+    var section = 'header';
+    var subSection = '';
+    var i = 0;
+    var resSeqTracker = {};
+    var ratioSeqTracker = {};
+
+    var isSectionBanner = function(col0) {
+        return /^\*{3,}.*\*{3,}$/.test(col0 || '');
+    };
+
+    while (i < rows.length) {
+        var r = rows[i];
+        var col0 = (r[0] || '').trim();
+        var col1 = (r[1] || '').trim();
+        var hasContent = r.some(function(c) { return c !== ''; });
+
+        if (!hasContent) {
+            i++;
+            continue;
+        }
+
+        if (isSectionBanner(col0)) {
+            var secLower = col0.toLowerCase();
+            subSection = '';
+            if (secLower.indexOf('dut general') !== -1) section = 'dut';
+            else if (secLower.indexOf('dut specification') !== -1) section = 'specs';
+            else if (secLower.indexOf('resistance measurement') !== -1) section = 'resistance';
+            else if (secLower.indexOf('turns ratio') !== -1) section = 'turnsRatio';
+            else if (secLower.indexOf('tap changer') !== -1) section = 'drm';
+            else if (secLower.indexOf('magnetic balance') !== -1) section = 'magneticBalance';
+            else if (secLower.indexOf('short circuit impedance') !== -1) section = 'shortCircuitImp';
+            else if (secLower.indexOf('vector group') !== -1) section = 'vectorGroup';
+            else if (secLower.indexOf('demagneti') !== -1) section = 'demag';
+            else section = 'other';
+            i++;
+            continue;
+        }
+
+        if (section === 'header') {
+            if (i === 0 && !isSectionBanner(col0)) {
+                result.meta.docName = col1 || col0;
+            }
+            if (/serial\s*number/i.test(col0)) {
+                result.meta.deviceSN = col1 || (r.slice(1).find(function(x) { return x !== ''; }) || '');
+            } else if (/^date|test\s*date/i.test(col0)) {
+                result.meta.testDate = col1 || (r.slice(1).find(function(x) { return x !== ''; }) || '');
+            } else if (/software|version|firmware/i.test(col0)) {
+                result.meta.firmware = col1 || (r.slice(1).find(function(x) { return x !== ''; }) || '');
+            } else if (i === 2 && !result.meta.testDate && col1) {
+                result.meta.testDate = col1;
+            }
+            i++;
+            continue;
+        }
+
+        if (section === 'dut') {
+            if (/serial\s*number/i.test(col0) && r.length >= 3 && (/type/i.test(r[1] || '') || /manufacturer/i.test(r[2] || ''))) {
+                var valRow = rows[i + 1] || [];
+                var cSn = find2293ColIndex(r, [/serial/i], 0);
+                var cType = find2293ColIndex(r, [/^type/i], 1);
+                var cMfg = find2293ColIndex(r, [/manufact/i], 2);
+                var cWo = find2293ColIndex(r, [/working\s*order|order/i], 3);
+                var cPwr = find2293ColIndex(r, [/rated\s*power|power/i], 4);
+                var cFrq = find2293ColIndex(r, [/freq/i], 5);
+                var cNote = find2293ColIndex(r, [/note/i], 6);
+
+                result.dut.serialNumber = (valRow[cSn] || '').trim();
+                result.dut.type = (valRow[cType] || '').trim();
+                result.dut.manufacturer = (valRow[cMfg] || '').trim();
+                result.dut.workingOrder = (valRow[cWo] || '').trim();
+                result.dut.ratedPower = (valRow[cPwr] || '').trim();
+                result.dut.frequency = (valRow[cFrq] || '').trim();
+                result.dut.notes = (valRow[cNote] || '').trim();
+                i += 2;
+                continue;
+            } else {
+                if (/serial\s*number/i.test(col0)) result.dut.serialNumber = col1;
+                else if (/^type$/i.test(col0)) result.dut.type = col1;
+                else if (/manufacturer/i.test(col0)) result.dut.manufacturer = col1;
+                else if (/working\s*order/i.test(col0)) result.dut.workingOrder = col1;
+                else if (/rated\s*power/i.test(col0)) result.dut.ratedPower = col1;
+                else if (/frequency/i.test(col0)) result.dut.frequency = col1;
+                else if (/notes/i.test(col0)) result.dut.notes = col1;
+            }
+            i++;
+            continue;
+        }
+
+        if (section === 'specs') {
+            if (/^-{3,}\s*taps\s*-{3,}$/i.test(col0)) {
+                subSection = 'taps';
+                i++;
+                continue;
+            }
+
+            if (subSection === 'taps') {
+                if (/^winding$/i.test(col0) || (/tap|name/i.test(r[1] || '') && /volt/i.test(r.join(' ')))) {
+                    var tWindIdx = find2293ColIndex(r, [/winding/i], 0);
+                    var tNameIdx = find2293ColIndex(r, [/name|tap/i], 1);
+                    var tVoltIdx = find2293ColIndex(r, [/volt/i], 2);
+                    var tCurrIdx = find2293ColIndex(r, [/curr/i], 3);
+                    var lastWinding = '';
+                    i++;
+                    while (i < rows.length) {
+                        var tr = rows[i];
+                        var tc0 = (tr[0] || '').trim();
+                        if (!tr.some(function(x) { return x !== ''; })) { i++; continue; }
+                        if (isSectionBanner(tc0)) break;
+                        if (is2293UnitRow(tr)) { i++; continue; }
+                        var tw = (tr[tWindIdx] || '').trim();
+                        if (tw) lastWinding = tw;
+                        var tname = (tr[tNameIdx] || '').trim();
+                        var tvolt = parse2293Number(tr[tVoltIdx]);
+                        var tcurr = parse2293Number(tr[tCurrIdx]);
+                        if (tname || !isNaN(tvolt) || !isNaN(tcurr)) {
+                            result.taps.push({
+                                winding: lastWinding,
+                                name: tname,
+                                voltage: isNaN(tvolt) ? null : tvolt,
+                                current: isNaN(tcurr) ? null : tcurr
+                            });
+                        }
+                        i++;
+                    }
+                    continue;
+                }
+            } else {
+                if (/^winding$/i.test(col0) || (/winding/i.test(col0) && /phase|conn|vector|volt/i.test(r.join(' ')))) {
+                    var sWind = find2293ColIndex(r, [/winding/i], 0);
+                    var sPh = find2293ColIndex(r, [/phase/i], 1);
+                    var sConn = find2293ColIndex(r, [/conn/i], 2);
+                    var sVec = find2293ColIndex(r, [/vector/i], 3);
+                    var sVolt = find2293ColIndex(r, [/volt/i], 4);
+                    var sCurr = find2293ColIndex(r, [/curr/i], 5);
+                    var sTaps = find2293ColIndex(r, [/tap/i], 6);
+                    var sMat = find2293ColIndex(r, [/mat/i], 7);
+                    i++;
+                    while (i < rows.length) {
+                        var sr = rows[i];
+                        var sc0 = (sr[0] || '').trim();
+                        if (!sr.some(function(x) { return x !== ''; })) { i++; continue; }
+                        if (isSectionBanner(sc0) || /^-{3,}/.test(sc0)) break;
+                        if (is2293UnitRow(sr)) { i++; continue; }
+                        result.specs.push({
+                            winding: (sr[sWind] || '').trim(),
+                            phases: parse2293Number(sr[sPh]) || (sr[sPh] || '').trim(),
+                            connection: (sr[sConn] || '').trim(),
+                            vectorGroup: (sr[sVec] || '').trim(),
+                            ratedVoltage: parse2293Number(sr[sVolt]),
+                            ratedCurrent: parse2293Number(sr[sCurr]),
+                            tapsCount: parse2293Number(sr[sTaps]) || 0,
+                            material: (sr[sMat] || '').trim()
+                        });
+                        i++;
+                    }
+                    continue;
+                }
+            }
+            i++;
+            continue;
+        }
+
+        if (section === 'resistance') {
+            if (/correction\s*temp/i.test(col0)) {
+                var ctVal = parse2293Number(col1 || r[2]);
+                if (!isNaN(ctVal)) result.correctionTemp = ctVal;
+                i++;
+                continue;
+            }
+            if (/^time$/i.test(col0) || r.some(function(h) { return /^resistance/i.test(h || ''); })) {
+                var headersRes = r;
+                var idxTime = find2293ColIndex(headersRes, [/^time$/i], 0);
+                var idxDesc = find2293ColIndex(headersRes, [/desc|tap|channel|winding/i], 1);
+                var idxCurr = find2293ColIndex(headersRes, [/curr/i], 2);
+                var idxTemp = find2293ColIndex(headersRes, [/temp/i], 3);
+                var idxRes = find2293ColIndex(headersRes, [/^res(?:istance)?(?:\s*\(.*\))?$/i, /^resistance/i], 4);
+                var idxRef = find2293ColIndex(headersRes, [/r\s*ref|r\s*corr|corrected|reference/i], 5);
+                var resHdrText = headersRes[idxRes] || '';
+                var refHdrText = headersRes[idxRef] || '';
+
+                i++;
+                while (i < rows.length) {
+                    var rr = rows[i];
+                    var rc0 = (rr[0] || '').trim();
+                    if (!rr.some(function(x) { return x !== ''; })) { i++; continue; }
+                    if (isSectionBanner(rc0)) break;
+                    if (is2293UnitRow(rr)) { i++; continue; }
+                    if (/correction\s*temp/i.test(rc0)) {
+                        var ctv = parse2293Number(rr[1] || rr[2]);
+                        if (!isNaN(ctv)) result.correctionTemp = ctv;
+                        i++;
+                        continue;
+                    }
+
+                    var descRes = (rr[idxDesc] || '').trim();
+                    var parsedDesc = parse2293Description(descRes, resSeqTracker);
+                    var currentA = parse2293Number(rr[idxCurr]);
+                    var tempC = parse2293Number(rr[idxTemp]);
+                    var rOhm = parse2293ResistanceOhm(rr[idxRes], resHdrText);
+                    var rRefOhm = (idxRef < rr.length) ? parse2293ResistanceOhm(rr[idxRef], refHdrText) : NaN;
+
+                    if (!isNaN(rOhm) || !isNaN(rRefOhm)) {
+                        result.resistance.push({
+                            time: (rr[idxTime] || '').trim(),
+                            description: descRes,
+                            winding: parsedDesc.winding,
+                            tap: parsedDesc.tap,
+                            phase: parsedDesc.phase,
+                            currentA: isNaN(currentA) ? null : currentA,
+                            tempC: isNaN(tempC) ? null : tempC,
+                            rOhm: isNaN(rOhm) ? null : rOhm,
+                            rRefOhm: isNaN(rRefOhm) ? null : rRefOhm
+                        });
+                    }
+                    i++;
+                }
+                continue;
+            }
+            i++;
+            continue;
+        }
+
+        if (section === 'turnsRatio') {
+            if (/^time$/i.test(col0)) {
+                var hdrRatio = r;
+                var rIdxTime = find2293ColIndex(hdrRatio, [/^time$/i], 0);
+                var rIdxDesc = find2293ColIndex(hdrRatio, [/desc|tap|channel/i], 1);
+                var rIdxVolt = find2293ColIndex(hdrRatio, [/test\s*volt|u\s*test/i], 2);
+                var rIdxFreq = find2293ColIndex(hdrRatio, [/freq/i], 3);
+                var rIdxConn = find2293ColIndex(hdrRatio, [/conn/i], 4);
+                var rIdxNom = find2293ColIndex(hdrRatio, [/ratio\s*nom|nom.*ratio/i], 5);
+                var rIdxRaw = find2293ColIndex(hdrRatio, [/ratio\s*raw|raw/i], 6);
+                var rIdxRVolt = find2293ColIndex(hdrRatio, [/ratio\s*volt|u\s*ratio/i], 7);
+                var rIdxRTurn = find2293ColIndex(hdrRatio, [/ratio\s*turn|turn/i], 8);
+                var rIdxCalcNom = find2293ColIndex(hdrRatio, [/calc/i], 9);
+                var rIdxDev = find2293ColIndex(hdrRatio, [/dev|error|sai/i], 10);
+                var rIdxPhase = find2293ColIndex(hdrRatio, [/phase|angle/i], 11);
+                var rIdxCurr = find2293ColIndex(hdrRatio, [/curr/i], 12);
+
+                i++;
+                while (i < rows.length) {
+                    var trRow = rows[i];
+                    var trC0 = (trRow[0] || '').trim();
+                    if (!trRow.some(function(x) { return x !== ''; })) { i++; continue; }
+                    if (isSectionBanner(trC0)) break;
+                    if (is2293UnitRow(trRow)) { i++; continue; }
+
+                    var descR = (trRow[rIdxDesc] || '').trim();
+                    var connR = (trRow[rIdxConn] || '').trim();
+                    var parsedRatioDesc = parse2293Description(descR, ratioSeqTracker);
+                    var phaseR = infer2293PhaseFromToken(connR) || parsedRatioDesc.phase;
+
+                    var ratioNom = parse2293Number(trRow[rIdxNom]);
+                    if (isNaN(ratioNom) && rIdxCalcNom < trRow.length) ratioNom = parse2293Number(trRow[rIdxCalcNom]);
+                    var ratioVolt = parse2293Number(trRow[rIdxRVolt]);
+                    if (isNaN(ratioVolt) && rIdxRaw < trRow.length) ratioVolt = parse2293Number(trRow[rIdxRaw]);
+                    var ratioTurn = parse2293Number(trRow[rIdxRTurn]);
+                    var devPct = parse2293Number(trRow[rIdxDev]);
+                    if (isNaN(devPct) && !isNaN(ratioVolt) && !isNaN(ratioNom) && ratioNom > 0) {
+                        devPct = ((ratioVolt - ratioNom) / ratioNom) * 100;
+                    }
+                    var phaseDeg = parse2293Number(trRow[rIdxPhase]);
+                    var currMa = parse2293Number(trRow[rIdxCurr]);
+                    var testV = parse2293Number(trRow[rIdxVolt]);
+                    var freqHz = parse2293Number(trRow[rIdxFreq]);
+
+                    var isSixOClock = /6$/.test(result.vectorGroupFull || '') || /6$/.test(connR);
+                    var polarity = 'ok';
+                    if (!isNaN(phaseDeg) && !isSixOClock && Math.abs(Math.abs(phaseDeg) - 180) <= 30) {
+                        polarity = 'rev';
+                    }
+
+                    if (!isNaN(ratioVolt) || !isNaN(ratioTurn) || !isNaN(devPct)) {
+                        result.turnsRatio.push({
+                            time: (trRow[rIdxTime] || '').trim(),
+                            description: descR,
+                            winding: parsedRatioDesc.winding,
+                            tap: parsedRatioDesc.tap,
+                            testVoltageV: isNaN(testV) ? null : testV,
+                            freqHz: isNaN(freqHz) ? null : freqHz,
+                            connection: connR,
+                            phase: phaseR,
+                            ratioNom: isNaN(ratioNom) ? null : ratioNom,
+                            ratioVolt: isNaN(ratioVolt) ? null : ratioVolt,
+                            ratioTurn: isNaN(ratioTurn) ? null : ratioTurn,
+                            deviationPct: isNaN(devPct) ? null : devPct,
+                            phaseDeg: isNaN(phaseDeg) ? null : phaseDeg,
+                            currentMa: isNaN(currMa) ? null : currMa,
+                            polarity: polarity
+                        });
+                    }
+                    i++;
+                }
+                continue;
+            }
+            i++;
+            continue;
+        }
+
+        if (section === 'drm') {
+            if (/tap\s*transition/i.test(col0)) {
+                var drmCols = [];
+                for (var c = 1; c < r.length; c++) {
+                    var lbl = (r[c] || '').trim();
+                    if (!lbl) continue;
+                    var colonIdx = lbl.indexOf(':');
+                    var tapTrans = colonIdx !== -1 ? lbl.slice(0, colonIdx).trim() : lbl;
+                    var connDrm = colonIdx !== -1 ? lbl.slice(colonIdx + 1).trim() : '';
+                    var phDrm = infer2293PhaseFromToken(connDrm) || ['A', 'B', 'C'][(c - 1) % 3];
+                    drmCols.push({
+                        colIndex: c,
+                        obj: {
+                            tapTransition: tapTrans,
+                            connection: connDrm,
+                            phase: phDrm,
+                            vBefore: null,
+                            vAfter: null,
+                            iBefore: null,
+                            iAfter: null,
+                            rBefore: null,
+                            rAfter: null,
+                            tFallMs: null,
+                            tRiseMs: null,
+                            deltaIAmp: null
+                        }
+                    });
+                }
+                i++;
+                while (i < rows.length) {
+                    var dr = rows[i];
+                    var dc0 = (dr[0] || '').trim();
+                    if (!dr.some(function(x) { return x !== ''; })) { i++; continue; }
+                    if (isSectionBanner(dc0)) break;
+
+                    var kLower = dc0.toLowerCase();
+                    for (var dc = 0; dc < drmCols.length; dc++) {
+                        var item = drmCols[dc];
+                        var rawVal = dr[item.colIndex];
+                        if (rawVal === undefined || rawVal === '') continue;
+                        if (kLower.indexOf('static voltage before') !== -1) item.obj.vBefore = parse2293Number(rawVal);
+                        else if (kLower.indexOf('static voltage after') !== -1) item.obj.vAfter = parse2293Number(rawVal);
+                        else if (kLower.indexOf('static current before') !== -1) item.obj.iBefore = parse2293Number(rawVal);
+                        else if (kLower.indexOf('static current after') !== -1) item.obj.iAfter = parse2293Number(rawVal);
+                        else if (kLower.indexOf('static resistance before') !== -1) item.obj.rBefore = parse2293ResistanceOhm(rawVal, dc0);
+                        else if (kLower.indexOf('static resistance after') !== -1) item.obj.rAfter = parse2293ResistanceOhm(rawVal, dc0);
+                        else if (kLower.indexOf('tfall') !== -1 || kLower.indexOf('t_fall') !== -1 || kLower.indexOf('fall time') !== -1) item.obj.tFallMs = parse2293Number(rawVal);
+                        else if (kLower.indexOf('trise') !== -1 || kLower.indexOf('t_rise') !== -1 || kLower.indexOf('rise time') !== -1) item.obj.tRiseMs = parse2293Number(rawVal);
+                        else if (kLower.indexOf('delta') !== -1) item.obj.deltaIAmp = parse2293Number(rawVal);
+                    }
+                    i++;
+                }
+                for (var dc2 = 0; dc2 < drmCols.length; dc2++) {
+                    result.drmSummary.push(drmCols[dc2].obj);
+                }
+                continue;
+            } else if (/^time$/i.test(col0) || (/tap/i.test(r.join(' ')) && (/fall/i.test(r.join(' ')) || /rise/i.test(r.join(' '))))) {
+                var dHdr = r;
+                var dTap = find2293ColIndex(dHdr, [/tap|transition/i], 1);
+                var dConn = find2293ColIndex(dHdr, [/conn|phase/i], -1);
+                var dFall = find2293ColIndex(dHdr, [/fall/i], 2);
+                var dRise = find2293ColIndex(dHdr, [/rise/i], 3);
+                var dDelta = find2293ColIndex(dHdr, [/delta/i], 4);
+                var dRes = find2293ColIndex(dHdr, [/^r$|res/i], 5);
+                var dResHdr = dRes >= 0 ? (dHdr[dRes] || '') : '';
+                var drmSeq = 0;
+                i++;
+                while (i < rows.length) {
+                    var dr2 = rows[i];
+                    var dc02 = (dr2[0] || '').trim();
+                    if (!dr2.some(function(x) { return x !== ''; })) { i++; continue; }
+                    if (isSectionBanner(dc02)) break;
+                    if (is2293UnitRow(dr2)) { i++; continue; }
+                    var tapLbl = (dr2[dTap] || '').trim();
+                    var connStr = dConn >= 0 ? (dr2[dConn] || '').trim() : '';
+                    if (tapLbl.indexOf(':') !== -1) {
+                        var sp = tapLbl.split(':');
+                        tapLbl = sp[0].trim();
+                        if (!connStr) connStr = sp[1].trim();
+                    }
+                    var ph2 = infer2293PhaseFromToken(connStr) || ['A', 'B', 'C'][drmSeq % 3];
+                    drmSeq++;
+                    result.drmSummary.push({
+                        tapTransition: tapLbl,
+                        connection: connStr,
+                        phase: ph2,
+                        vBefore: null,
+                        vAfter: null,
+                        iBefore: null,
+                        iAfter: null,
+                        rBefore: dRes >= 0 ? parse2293ResistanceOhm(dr2[dRes], dResHdr) : null,
+                        rAfter: null,
+                        tFallMs: parse2293Number(dr2[dFall]),
+                        tRiseMs: parse2293Number(dr2[dRise]),
+                        deltaIAmp: parse2293Number(dr2[dDelta])
+                    });
+                    i++;
+                }
+                continue;
+            }
+            i++;
+            continue;
+        }
+
+        if (section === 'magneticBalance') {
+            if (!is2293UnitRow(r)) {
+                result.magneticBalance.push(r);
+            }
+            i++;
+            continue;
+        }
+
+        if (section === 'shortCircuitImp') {
+            if (/^time$/i.test(col0)) {
+                i++;
+                while (i < rows.length) {
+                    var scr = rows[i];
+                    var scc0 = (scr[0] || '').trim();
+                    if (!scr.some(function(x) { return x !== ''; })) { i++; continue; }
+                    if (isSectionBanner(scc0)) break;
+                    if (is2293UnitRow(scr)) { i++; continue; }
+                    result.shortCircuitImp.push({
+                        time: scc0,
+                        description: (scr[1] || '').trim(),
+                        scImp3Phase: (scr.length > 14) ? parse2293Number(scr[14]) : parse2293Number(scr[scr.length - 1]),
+                        raw: scr
+                    });
+                    i++;
+                }
+                continue;
+            }
+            if (!is2293UnitRow(r)) {
+                result.shortCircuitImp.push({
+                    time: col0,
+                    description: col1,
+                    scImp3Phase: (r.length > 14) ? parse2293Number(r[14]) : null,
+                    raw: r
+                });
+            }
+            i++;
+            continue;
+        }
+
+        if (section === 'vectorGroup') {
+            if (!is2293UnitRow(r)) {
+                result.vectorGroup.push(r);
+            }
+            i++;
+            continue;
+        }
+
+        if (section === 'demag') {
+            if (!is2293UnitRow(r)) {
+                result.demag.push(r);
+            }
+            i++;
+            continue;
+        }
+
+        i++;
+    }
+
+    // Tự động ghép vectorGroupFull theo logic FillFrontPage trong VBA
+    if (result.specs.length > 0) {
+        var hv = result.specs[0] || {};
+        var lv = result.specs[1] || {};
+        var tert = result.specs[2] || {};
+        var hvConn = (hv.connection || '').trim();
+        var lvConn = (lv.connection || '').trim();
+        var vg = (lv.vectorGroup || hv.vectorGroup || '').trim();
+        var tertConn = (tert.connection || '').trim();
+        var vgTert = (tert.vectorGroup || '').trim();
+        var combined = (hvConn + lvConn + vg + tertConn + vgTert).trim();
+        result.vectorGroupFull = combined || hv.vectorGroup || '';
+    }
+
+    return result;
+}
+
+// ----------------------------------------------------------------------------
+// 2. GIẢI MÃ FILE NHỊ PHÂN SÓNG DRM (.BIN) & TẠO BUFFER MẪU CHUẨN HAEFELY
+// ----------------------------------------------------------------------------
+
+function parseHaefely2293BIN(arrayBuffer, fileName) {
+    var NUM_SAMPLES = 3250;
+    var SAMPLE_RATE = 6500;
+    var dtMs = 1000 / SAMPLE_RATE;
+
+    var out = {
+        fileName: fileName || '',
+        version: 0,
+        headerLine: '',
+        sampleRate: SAMPLE_RATE,
+        numSamples: NUM_SAMPLES,
+        dtMs: dtMs,
+        records: [],
+        transitions: []
+    };
+
+    if (!arrayBuffer || arrayBuffer.byteLength < 4) return out;
+    var view = new DataView(arrayBuffer);
+    var bytes = new Uint8Array(arrayBuffer);
+    out.version = view.getInt16(0, true);
+    var pos = 2;
+
+    var readLineUtf16OrAscii = function() {
+        if (pos >= bytes.length) return '';
+        // Kiểm tra định dạng UTF-16LE (CR=0x0D 0x00, LF=0x0A 0x00) hoặc ASCII (0x0D 0x0A)
+        var isUtf16 = false;
+        if (pos + 3 < bytes.length) {
+            for (var scan = pos; scan < Math.min(bytes.length - 3, pos + 512); scan++) {
+                if (bytes[scan] === 0x0D && bytes[scan + 1] === 0x00 && bytes[scan + 2] === 0x0A && bytes[scan + 3] === 0x00) {
+                    isUtf16 = true;
+                    break;
+                }
+                if (bytes[scan] === 0x0D && bytes[scan + 1] === 0x0A) {
+                    isUtf16 = false;
+                    break;
+                }
+            }
+            if (!isUtf16 && bytes[pos + 1] === 0x00) isUtf16 = true;
+        }
+
+        var str = '';
+        if (isUtf16) {
+            var prevCode = 0;
+            while (pos + 1 < bytes.length) {
+                var code = view.getUint16(pos, true);
+                pos += 2;
+                if (prevCode === 0x0D && code === 0x0A) break;
+                if (code !== 0x00 && code !== 0x0D && code !== 0x0A) {
+                    str += String.fromCharCode(code);
+                }
+                prevCode = code;
+            }
+        } else {
+            while (pos < bytes.length) {
+                var b = bytes[pos++];
+                if (b === 0x0A) break;
+                if (b !== 0x00 && b !== 0x0D && b !== 0x0A) {
+                    str += String.fromCharCode(b);
+                }
+            }
+        }
+        return str.trim();
+    };
+
+    out.headerLine = readLineUtf16OrAscii();
+
+    var transMap = {};
+    var transOrder = [];
+    var seqPhase = 0;
+
+    while (pos + 8 <= bytes.length) {
+        var title = readLineUtf16OrAscii();
+        if (!title) break;
+
+        var available = Math.floor((bytes.length - pos) / 8);
+        var sampleCount = Math.min(NUM_SAMPLES, available);
+        if (sampleCount <= 0) break;
+
+        var uArr = new Float32Array(sampleCount);
+        var iArr = new Float32Array(sampleCount);
+        var rArr = new Float32Array(sampleCount);
+
+        var steadyCount = Math.min(100, sampleCount);
+        var steadySum = 0;
+        var iMin = Infinity;
+
+        for (var s = 0; s < sampleCount; s++) {
+            var u = view.getFloat32(pos, true);
+            var iVal = view.getFloat32(pos + 4, true);
+            pos += 8;
+
+            if (!isFinite(u) || Math.abs(u) >= 3.39e38) u = 0;
+            if (!isFinite(iVal) || Math.abs(iVal) >= 3.39e38) iVal = 0;
+
+            var rVal = Math.abs(iVal) > 1e-6 ? (u / iVal) : 0;
+            uArr[s] = u;
+            iArr[s] = iVal;
+            rArr[s] = rVal;
+
+            if (s < steadyCount) steadySum += iVal;
+            if (iVal < iMin) iMin = iVal;
+        }
+
+        var iSteady = steadyCount > 0 ? (steadySum / steadyCount) : 0;
+        if (!isFinite(iMin)) iMin = 0;
+        var deltaI = iSteady - iMin;
+
+        var zeroRun = 0;
+        var maxZeroRun = 0;
+        var zeroThresh = 0.05 * Math.abs(iSteady);
+        for (var s2 = 0; s2 < sampleCount; s2++) {
+            if (Math.abs(iArr[s2]) < zeroThresh) {
+                zeroRun++;
+                if (zeroRun > maxZeroRun) maxZeroRun = zeroRun;
+            } else {
+                zeroRun = 0;
+            }
+        }
+        var openCircuitMs = maxZeroRun * dtMs;
+        var openCircuit = (Math.abs(iSteady) > 0.1 && openCircuitMs > 2.0);
+
+        var colonPos = title.indexOf(':');
+        var tapTransition = colonPos !== -1 ? title.slice(0, colonPos).trim() : title;
+        var connection = colonPos !== -1 ? title.slice(colonPos + 1).trim() : '';
+        var phase = infer2293PhaseFromToken(connection) || ['A', 'B', 'C'][seqPhase % 3];
+        seqPhase++;
+
+        var rec = {
+            title: title,
+            tapTransition: tapTransition,
+            connection: connection,
+            phase: phase,
+            sampleCount: sampleCount,
+            dtMs: dtMs,
+            u: uArr,
+            i: iArr,
+            r: rArr,
+            iSteady: iSteady,
+            iMin: iMin,
+            deltaI: deltaI,
+            maxZeroMs: openCircuitMs,
+            openCircuit: openCircuit
+        };
+        out.records.push(rec);
+
+        if (!transMap[tapTransition]) {
+            transMap[tapTransition] = { tapTransition: tapTransition, phases: {} };
+            transOrder.push(tapTransition);
+        }
+        transMap[tapTransition].phases[phase] = rec;
+    }
+
+    for (var t = 0; t < transOrder.length; t++) {
+        out.transitions.push(transMap[transOrder[t]]);
+    }
+
+    return out;
+}
+
+function buildSynthetic2293BinBuffer(transitionsSpec) {
+    var NUM_SAMPLES = 3250;
+    var SAMPLE_RATE = 6500;
+    var dtMs = 1000 / SAMPLE_RATE;
+
+    var specs = [];
+    if (Array.isArray(transitionsSpec) && transitionsSpec.length > 0) {
+        transitionsSpec.forEach(function(item) {
+            if (item && item.title) {
+                specs.push(item);
+            } else if (item && item.tapTransition) {
+                var phList = Array.isArray(item.phases) ? item.phases : ['A-N', 'B-N', 'C-N'];
+                phList.forEach(function(conn, idx) {
+                    specs.push({
+                        title: item.tapTransition + ':' + conn,
+                        iSteady: item.iSteady || 10.0,
+                        dipDepth: item.dipDepth || (1.8 + idx * 0.15),
+                        dipCenterMs: item.dipCenterMs || (220 + idx * 1.2),
+                        dipWidthMs: item.dipWidthMs || 18,
+                        rBefore: item.rBefore || (0.145 + idx * 0.002),
+                        rAfter: item.rAfter || (0.152 + idx * 0.002),
+                        openCircuit: !!item.openCircuit
+                    });
+                });
+            }
+        });
+    } else {
+        ['1 -> 2', '2 -> 3', '3 -> 4'].forEach(function(tr, tIdx) {
+            ['A-N', 'B-N', 'C-N'].forEach(function(conn, pIdx) {
+                specs.push({
+                    title: tr + ':' + conn,
+                    iSteady: 10.0,
+                    dipDepth: 1.9 + tIdx * 0.2 + pIdx * 0.1,
+                    dipCenterMs: 215 + tIdx * 10 + pIdx * 1.1,
+                    dipWidthMs: 16,
+                    rBefore: 0.140 + tIdx * 0.008,
+                    rAfter: 0.148 + tIdx * 0.008,
+                    openCircuit: false
+                });
+            });
+        });
+    }
+
+    var headerStr = '2293 DRM Waveforms V1.04';
+    var encodeUtf16LineBytes = function(str) {
+        return (str.length + 2) * 2; // chars + \r + \n
+    };
+
+    var totalBytes = 2 + encodeUtf16LineBytes(headerStr);
+    for (var k = 0; k < specs.length; k++) {
+        totalBytes += encodeUtf16LineBytes(specs[k].title) + NUM_SAMPLES * 8;
+    }
+
+    var buf = new ArrayBuffer(totalBytes);
+    var view = new DataView(buf);
+    var pos = 0;
+
+    view.setInt16(pos, 1, true);
+    pos += 2;
+
+    var writeUtf16Line = function(str) {
+        for (var i = 0; i < str.length; i++) {
+            view.setUint16(pos, str.charCodeAt(i), true);
+            pos += 2;
+        }
+        view.setUint16(pos, 0x0D, true); pos += 2;
+        view.setUint16(pos, 0x0A, true); pos += 2;
+    };
+
+    writeUtf16Line(headerStr);
+
+    for (var k2 = 0; k2 < specs.length; k2++) {
+        var sp = specs[k2];
+        writeUtf16Line(sp.title);
+
+        var iSteady = isFinite(sp.iSteady) ? sp.iSteady : 10.0;
+        var dipDepth = isFinite(sp.dipDepth) ? sp.dipDepth : 2.0;
+        var centerMs = isFinite(sp.dipCenterMs) ? sp.dipCenterMs : 220;
+        var widthMs = isFinite(sp.dipWidthMs) ? sp.dipWidthMs : 18;
+        var rBefore = isFinite(sp.rBefore) ? sp.rBefore : 0.145;
+        var rAfter = isFinite(sp.rAfter) ? sp.rAfter : 0.152;
+        var isOpen = !!sp.openCircuit;
+
+        for (var s = 0; s < NUM_SAMPLES; s++) {
+            var tMs = s * dtMs;
+            var gauss = Math.exp(-Math.pow((tMs - centerMs) / (widthMs * 0.45), 2));
+            var iVal = iSteady - dipDepth * gauss;
+            if (isOpen && Math.abs(tMs - centerMs) <= 2.5) {
+                iVal = 0.0;
+            }
+            var rBase = (tMs < centerMs) ? rBefore : rAfter;
+            var rVal = rBase + 2.5 * gauss;
+            var uVal = iVal * rVal;
+
+            view.setFloat32(pos, uVal, true);
+            view.setFloat32(pos + 4, iVal, true);
+            pos += 8;
+        }
+    }
+
+    return buf;
+}
+
+// ----------------------------------------------------------------------------
+// 3. ĐÁNH GIÁ TIÊU CHUẨN QĐ 1901/QĐ-EVNNPT
+// ----------------------------------------------------------------------------
+
+function evaluateHaefely2293(csvData, binData, options) {
+    var opts = options || {};
+    var targetMode = opts.targetMode || 'auto';
+    var T_const = isFinite(opts.materialConst) && opts.materialConst > 0 ? Number(opts.materialConst) : 234.5;
+    var ratioLimitPct = isFinite(opts.ratioLimitPct) && opts.ratioLimitPct > 0 ? Number(opts.ratioLimitPct) : 0.5;
+    var r1cLimitPct = isFinite(opts.r1cLimitPct) && opts.r1cLimitPct > 0 ? Number(opts.r1cLimitPct) : 10.0;
+    var baselineR75Ohm = (opts.baselineR75Ohm !== null && opts.baselineR75Ohm !== undefined && isFinite(opts.baselineR75Ohm) && opts.baselineR75Ohm > 0) ? Number(opts.baselineR75Ohm) : null;
+
+    var hasAlert = false;
+    var alerts = [];
+    var maxLech = 0;
+    var maxError = 0;
+    var baselineMsg = '';
+
+    // 1. Gom nhóm Resistance theo (winding, tap)
+    var resGroupsMap = {};
+    var resGroupOrder = [];
+    var resList = (csvData && Array.isArray(csvData.resistance)) ? csvData.resistance : [];
+    var fallbackTemp = (csvData && isFinite(csvData.correctionTemp)) ? csvData.correctionTemp : 30;
+
+    for (var i = 0; i < resList.length; i++) {
+        var row = resList[i];
+        if (row.rOhm === null || !isFinite(row.rOhm)) continue;
+        var gKey = (row.winding || 'Winding') + ' / ' + (row.tap || '1');
+        if (!resGroupsMap[gKey]) {
+            resGroupsMap[gKey] = {
+                key: gKey,
+                winding: row.winding || 'Winding',
+                tap: row.tap || '1',
+                currentA: (row.currentA !== null && isFinite(row.currentA)) ? row.currentA : null,
+                tempC: isFinite(row.tempC) && row.tempC !== null ? row.tempC : fallbackTemp,
+                raw: { A: null, B: null, C: null },
+                r75: { A: null, B: null, C: null },
+                avgR75: null,
+                deltaR: 0,
+                isOver: false
+            };
+            resGroupOrder.push(gKey);
+        }
+        var grp = resGroupsMap[gKey];
+        if (grp.currentA === null && row.currentA !== null && isFinite(row.currentA)) {
+            grp.currentA = row.currentA;
+        }
+        var ph = row.phase || 'A';
+        var tMeas = (row.tempC !== null && isFinite(row.tempC)) ? row.tempC : grp.tempC;
+        if ((T_const + tMeas) <= 0) tMeas = 30;
+        var r75Val = row.rOhm * ((T_const + 75) / (T_const + tMeas));
+        grp.raw[ph] = row.rOhm;
+        grp.r75[ph] = r75Val;
+    }
+
+    var resistanceGroups = [];
+    var coils = {};
+    for (var g = 0; g < resGroupOrder.length; g++) {
+        var gItem = resGroupsMap[resGroupOrder[g]];
+        var valid75 = ['A', 'B', 'C'].map(function(p) { return gItem.r75[p]; }).filter(function(v) { return v !== null && isFinite(v); });
+        if (valid75.length > 0) {
+            var sum75 = valid75.reduce(function(a, b) { return a + b; }, 0);
+            gItem.avgR75 = sum75 / valid75.length;
+        }
+        if (valid75.length >= 2) {
+            var min75 = Math.min.apply(null, valid75);
+            var max75 = Math.max.apply(null, valid75);
+            var avg75 = gItem.avgR75;
+            if (r1cLimitPct <= 2.5) {
+                gItem.deltaR = avg75 > 0 ? ((max75 - min75) / avg75) * 100 : 0;
+            } else {
+                gItem.deltaR = min75 > 0 ? ((max75 - min75) / min75) * 100 : 0;
+            }
+            if (gItem.deltaR > maxLech) maxLech = gItem.deltaR;
+            if (gItem.deltaR > r1cLimitPct) {
+                gItem.isOver = true;
+                hasAlert = true;
+                alerts.push('R1C [' + gItem.key + '] lệch pha ΔR = ' + gItem.deltaR.toFixed(2) + '% (> ' + r1cLimitPct + '%)');
+            }
+        }
+        coils[gItem.key] = {
+            name: gItem.key,
+            A: gItem.r75.A !== null ? parseFloat(gItem.r75.A.toFixed(6)) : null,
+            B: gItem.r75.B !== null ? parseFloat(gItem.r75.B.toFixed(6)) : null,
+            C: gItem.r75.C !== null ? parseFloat(gItem.r75.C.toFixed(6)) : null
+        };
+        resistanceGroups.push(gItem);
+    }
+
+    if (baselineR75Ohm !== null && resistanceGroups.length > 0 && resistanceGroups[0].avgR75 !== null) {
+        var baseDiffPct = Math.abs((resistanceGroups[0].avgR75 - baselineR75Ohm) / baselineR75Ohm) * 100;
+        var baseOver = baseDiffPct > 5.0;
+        if (baseOver) {
+            hasAlert = true;
+            alerts.push('Lệch điện trở xuất xưởng @75°C: ' + baseDiffPct.toFixed(2) + '% (> 5.0%)');
+        }
+        baselineMsg = 'So với xuất xưởng (' + baselineR75Ohm.toFixed(4) + ' Ω @75°C): TB đo = ' +
+            resistanceGroups[0].avgR75.toFixed(4) + ' Ω → Lệch ' + baseDiffPct.toFixed(2) + '% ' +
+            (baseOver ? '(VƯỢT > 5%)' : '(ĐẠT ≤ 5%)');
+    }
+
+    // 2. Đánh giá Turns Ratio
+    var ratioList = (csvData && Array.isArray(csvData.turnsRatio)) ? csvData.turnsRatio : [];
+    var ratioRows = [];
+    for (var j = 0; j < ratioList.length; j++) {
+        var rr = ratioList[j];
+        var dev = (rr.deviationPct !== null && isFinite(rr.deviationPct)) ? rr.deviationPct : 0;
+        var absDev = Math.abs(dev);
+        if (absDev > maxError) maxError = absDev;
+        var isOverRatio = absDev > ratioLimitPct;
+        var isRev = (rr.polarity === 'rev');
+        if (isOverRatio || isRev) {
+            hasAlert = true;
+            if (isOverRatio) alerts.push('Tỉ số [' + (rr.description || rr.phase) + '] sai số ' + dev.toFixed(2) + '% (> ±' + ratioLimitPct + '%)');
+            if (isRev) alerts.push('Tỉ số [' + (rr.description || rr.phase) + '] ngược cực tính (' + (rr.phaseDeg !== null ? rr.phaseDeg.toFixed(1) + '°' : 'rev') + ')');
+        }
+        ratioRows.push({
+            description: rr.description,
+            winding: rr.winding,
+            tap: rr.tap,
+            phase: rr.phase,
+            connection: rr.connection,
+            ratioNom: rr.ratioNom,
+            ratioVolt: rr.ratioVolt,
+            deviationPct: rr.deviationPct,
+            phaseDeg: rr.phaseDeg,
+            currentMa: rr.currentMa,
+            polarity: rr.polarity,
+            isOver: isOverRatio || isRev
+        });
+    }
+
+    // 3. Đánh giá DRM Summary (CSV) & Binary Waveforms (.BIN)
+    var drmList = (csvData && Array.isArray(csvData.drmSummary)) ? csvData.drmSummary : [];
+    var drmRows = [];
+    var drmByTrans = {};
+    for (var d = 0; d < drmList.length; d++) {
+        var dm = drmList[d];
+        var tKey = dm.tapTransition || ('Trans ' + (d + 1));
+        if (!drmByTrans[tKey]) drmByTrans[tKey] = [];
+        drmByTrans[tKey].push(dm);
+        drmRows.push(Object.assign({}, dm, { isAlert: false }));
+    }
+
+    Object.keys(drmByTrans).forEach(function(tKey) {
+        var items = drmByTrans[tKey];
+        var falls = items.map(function(x) { return x.tFallMs; }).filter(function(v) { return v !== null && isFinite(v); });
+        var rises = items.map(function(x) { return x.tRiseMs; }).filter(function(v) { return v !== null && isFinite(v); });
+        var fallDiff = falls.length >= 2 ? (Math.max.apply(null, falls) - Math.min.apply(null, falls)) : 0;
+        var riseDiff = rises.length >= 2 ? (Math.max.apply(null, rises) - Math.min.apply(null, rises)) : 0;
+        if (fallDiff > 5.0 || riseDiff > 5.0) {
+            hasAlert = true;
+            alerts.push('DRM [' + tKey + '] lệch thời gian chuyển mạch giữa 3 pha (ΔtFall=' + fallDiff.toFixed(2) + 'ms, ΔtRise=' + riseDiff.toFixed(2) + 'ms > 5ms)');
+            drmRows.forEach(function(rItem) {
+                if (rItem.tapTransition === tKey) rItem.isAlert = true;
+            });
+        }
+    });
+
+    var binSummary = [];
+    var binRecords = (binData && Array.isArray(binData.records)) ? binData.records : [];
+    for (var b = 0; b < binRecords.length; b++) {
+        var brec = binRecords[b];
+        if (brec.openCircuit) {
+            hasAlert = true;
+            alerts.push('Sóng DRM [' + brec.title + '] phát hiện hở mạch chuyển mạch (Open Circuit ' + brec.maxZeroMs.toFixed(2) + ' ms > 2.0 ms)');
+        }
+        binSummary.push({
+            title: brec.title,
+            tapTransition: brec.tapTransition,
+            phase: brec.phase,
+            iSteady: brec.iSteady,
+            iMin: brec.iMin,
+            deltaI: brec.deltaI,
+            maxZeroMs: brec.maxZeroMs,
+            openCircuit: brec.openCircuit
+        });
+    }
+
+    // 4. Tạo HTML nhật ký chi tiết
+    var detailParts = [];
+    detailParts.push('<b>▶ ĐÁNH GIÁ DỮ LIỆU HAEFELY WA 2293 (QĐ 1901):</b>');
+    if (csvData && csvData.dut && (csvData.dut.type || csvData.dut.serialNumber)) {
+        detailParts.push('• Thiết bị: <b>' + escapeHTML(csvData.dut.type || 'N/A') + '</b> (S/N: ' + escapeHTML(csvData.dut.serialNumber || '-') + ')');
+    }
+    if (resistanceGroups.length > 0) {
+        detailParts.push('• <b>Điện trở 1 chiều @75°C (max ΔR = ' + maxLech.toFixed(2) + '%, ngưỡng ≤ ' + r1cLimitPct + '%):</b>');
+        resistanceGroups.forEach(function(gRow) {
+            detailParts.push('&nbsp;&nbsp;├ ' + escapeHTML(gRow.key) + ': A=' + (gRow.r75.A !== null ? gRow.r75.A.toFixed(4) : '-') +
+                ' | B=' + (gRow.r75.B !== null ? gRow.r75.B.toFixed(4) : '-') +
+                ' | C=' + (gRow.r75.C !== null ? gRow.r75.C.toFixed(4) : '-') +
+                ' Ω → ΔR=' + gRow.deltaR.toFixed(2) + '% ' + (gRow.isOver ? '<span class="log-error-text">(VƯỢT)</span>' : '(ĐẠT)'));
+        });
+    }
+    if (baselineMsg) detailParts.push('• ' + baselineMsg);
+    if (ratioRows.length > 0) {
+        detailParts.push('• <b>Tỉ số biến (max |δ| = ' + maxError.toFixed(2) + '%, ngưỡng ±' + ratioLimitPct + '%):</b> ' + ratioRows.length + ' phép đo');
+    }
+    if (drmRows.length > 0 || binSummary.length > 0) {
+        detailParts.push('• <b>Chuyển mạch OLTC (DRM):</b> ' + drmRows.length + ' bản ghi bảng, ' + binSummary.length + ' kênh sóng .BIN');
+    }
+    if (alerts.length > 0) {
+        detailParts.push('<span class="log-error-text">⚠️ <b>Cảnh báo:</b> ' + alerts.map(escapeHTML).join('; ') + '</span>');
+    }
+
+    var rawData = {
+        type: 'H2293_ALL',
+        targetMode: targetMode,
+        maxLech: parseFloat(maxLech.toFixed(4)),
+        maxError: parseFloat(maxError.toFixed(4)),
+        coils: coils,
+        resistanceGroups: resistanceGroups,
+        ratioRows: ratioRows,
+        drmRows: drmRows,
+        binSummary: binSummary
+    };
+
+    return {
+        hasAlert: hasAlert,
+        alerts: alerts,
+        maxLech: parseFloat(maxLech.toFixed(4)),
+        maxError: parseFloat(maxError.toFixed(4)),
+        baselineMsg: baselineMsg,
+        resistanceGroups: resistanceGroups,
+        ratioRows: ratioRows,
+        drmRows: drmRows,
+        binSummary: binSummary,
+        coils: coils,
+        detailHtml: detailParts.join('<br>'),
+        rawData: rawData
+    };
+}
+
+// ----------------------------------------------------------------------------
+// 4. GIAO DIỆN, BIỂU ĐỒ CHART.JS, DỮ LIỆU MẪU & LIÊN THÔNG TI/TU
+// ----------------------------------------------------------------------------
+
+function read2293OptionsFromUI() {
+    var getRadioOrEl = function(name, id, fallback) {
+        var r = typeof getRadioValue === 'function' ? getRadioValue(name) : null;
+        if (r !== null && r !== undefined && r !== '') return r;
+        var el = document.getElementById(id);
+        return el ? el.value : fallback;
+    };
+    var targetMode = getRadioOrEl('h2293_target_mode', 'h2293_target_mode', 'auto');
+    var mat = parseFloat(getRadioOrEl('h2293_material', 'h2293_material', '234.5'));
+    var ratioLim = parseFloat(getRadioOrEl('h2293_ratio_limit', 'h2293_ratio_limit', '0.5'));
+    var r1cLim = parseFloat(getRadioOrEl('h2293_r1c_limit', 'h2293_r1c_limit', '10.0'));
+    var baseEl = document.getElementById('h2293_r1c_baseline');
+    var baseVal = baseEl && baseEl.value !== '' ? parseFloat(baseEl.value) : null;
+
+    return {
+        targetMode: targetMode || 'auto',
+        materialConst: isFinite(mat) && mat > 0 ? mat : 234.5,
+        ratioLimitPct: isFinite(ratioLim) && ratioLim > 0 ? ratioLim : 0.5,
+        r1cLimitPct: isFinite(r1cLim) && r1cLim > 0 ? r1cLim : 10.0,
+        baselineR75Ohm: (baseVal !== null && isFinite(baseVal) && baseVal > 0) ? baseVal : null
+    };
+}
+
+function update2293FileStatusUI() {
+    var statusEl = document.getElementById('h2293_file_status');
+    if (!statusEl) return;
+    var parts = [];
+    if (current2293State.csvData) {
+        var c = current2293State.csvData;
+        parts.push('📄 CSV: <b>' + escapeHTML(current2293State.csvFileName || c.meta.fileName || 'Sample.csv') + '</b> (' +
+            c.resistance.length + ' R1C, ' + c.turnsRatio.length + ' Tỉ số, ' + c.drmSummary.length + ' DRM)');
+    }
+    if (current2293State.binData && current2293State.binData.records.length > 0) {
+        var b = current2293State.binData;
+        parts.push('🌊 BIN: <b>' + escapeHTML(current2293State.binFileName || b.fileName || 'Sample.bin') + '</b> (' +
+            b.transitions.length + ' chuyển nấc, ' + b.records.length + ' sóng × ' + b.numSamples + ' mẫu)');
+    }
+    statusEl.innerHTML = parts.length > 0 ? parts.join(' &nbsp;|&nbsp; ') : 'Chưa nạp file dữ liệu máy 2293 (.csv / .bin).';
+}
+
+function process2293FileList(fileList) {
+    if (!fileList || fileList.length === 0) return;
+    var files = Array.from(fileList);
+    var pending = files.length;
+
+    files.forEach(function(file) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                var buf = e.target.result;
+                var lowerName = (file.name || '').toLowerCase();
+                if (lowerName.endsWith('.bin')) {
+                    current2293State.binData = parseHaefely2293BIN(buf, file.name);
+                    current2293State.binFileName = file.name;
+                } else {
+                    var txt = decode2293BufferToText(buf);
+                    current2293State.csvData = parseHaefely2293CSV(txt, file.name);
+                    current2293State.csvFileName = file.name;
+                    var eqEl = document.getElementById('h2293_equip_global');
+                    if (eqEl && !eqEl.value.trim()) {
+                        var autoEq = current2293State.csvData.dut.type || current2293State.csvData.dut.serialNumber || current2293State.csvData.meta.docName || '';
+                        if (autoEq) eqEl.value = autoEq;
+                    }
+                    var stEl = document.getElementById('h2293_station_global');
+                    if (stEl && !stEl.value.trim() && current2293State.csvData.dut.notes) {
+                        stEl.value = current2293State.csvData.dut.notes;
+                    }
+                }
+            } catch (err) {
+                if (typeof showToast === 'function') showToast('Lỗi đọc file ' + file.name + ': ' + err.message, 'error');
+            } finally {
+                pending--;
+                if (pending === 0) {
+                    update2293FileStatusUI();
+                    reEvaluate2293Current();
+                    if (typeof showToast === 'function') showToast('✅ Đã nạp & phân tích dữ liệu WA 2293!', 'success');
+                }
+            }
+        };
+        reader.readAsArrayBuffer(file);
+    });
+}
+
+function handle2293Files(event) {
+    if (!event || !event.target || !event.target.files) return;
+    process2293FileList(event.target.files);
+    event.target.value = '';
+}
+
+function handle2293Drop(event) {
+    if (!event) return;
+    event.preventDefault();
+    event.stopPropagation();
+    var files = event.dataTransfer ? event.dataTransfer.files : null;
+    process2293FileList(files);
+}
+
+function reEvaluate2293Current() {
+    if (!current2293State.csvData && !current2293State.binData) return;
+    var opts = read2293OptionsFromUI();
+    current2293State.evalResult = evaluateHaefely2293(current2293State.csvData, current2293State.binData, opts);
+    render2293UI();
+}
+
+function destroy2293Chart(key) {
+    if (h2293Charts[key]) {
+        try { h2293Charts[key].destroy(); } catch (e) {}
+        h2293Charts[key] = null;
+    }
+}
+
+function render2293UI() {
+    var wrapper = document.getElementById('h2293_results_wrapper');
+    if (!wrapper) return;
+    var ev = current2293State.evalResult;
+    var csv = current2293State.csvData;
+    var bin = current2293State.binData;
+    if (!ev) return;
+
+    wrapper.style.display = 'block';
+
+    // Bật/tắt hiển thị 5 card kết quả con
+    var hasRes = ev.resistanceGroups.length > 0;
+    var hasRatio = ev.ratioRows.length > 0;
+    var hasBinTrans = !!(bin && bin.transitions && bin.transitions.length > 0);
+    var hasDrm = ev.drmRows.length > 0 || hasBinTrans;
+    var hasExtra = !!(csv && (
+        (csv.magneticBalance && csv.magneticBalance.length > 0) ||
+        (csv.shortCircuitImp && csv.shortCircuitImp.length > 0) ||
+        (csv.vectorGroup && csv.vectorGroup.length > 0) ||
+        (csv.demag && csv.demag.length > 0)
+    ));
+
+    var secRes = document.getElementById('h2293_sec_res');
+    if (secRes) secRes.style.display = hasRes ? 'block' : 'none';
+    var secRatio = document.getElementById('h2293_sec_ratio');
+    if (secRatio) secRatio.style.display = hasRatio ? 'block' : 'none';
+    var secDrm = document.getElementById('h2293_sec_drm');
+    if (secDrm) secDrm.style.display = hasDrm ? 'block' : 'none';
+    var drmWaveBox = document.getElementById('h2293_drm_wave_box');
+    if (drmWaveBox) drmWaveBox.style.display = hasBinTrans ? 'block' : 'none';
+    var secExtra = document.getElementById('h2293_sec_extra');
+    if (secExtra) secExtra.style.display = hasExtra ? 'block' : 'none';
+
+    // Banner tổng quan
+    var alertEl = document.getElementById('h2293_overall_alert');
+    if (alertEl) {
+        alertEl.style.display = 'block';
+        alertEl.className = ev.hasAlert ? 'alert-banner' : 'success-banner';
+        var msgHtml = ev.hasAlert
+            ? '⚠️ <b>CẢNH BÁO PHÂN TÍCH WA 2293:</b> ' + ev.alerts.map(escapeHTML).join(' | ')
+            : '✅ <b>KẾT QUẢ ĐO HAEFELY WA 2293 ĐẠT TIÊU CHUẨN QĐ 1901</b> (ΔR_max = ' + ev.maxLech.toFixed(2) + '% | |δ|_max = ' + ev.maxError.toFixed(2) + '%).';
+        if (ev.baselineMsg) msgHtml += '<br>' + escapeHTML(ev.baselineMsg);
+        alertEl.innerHTML = msgHtml;
+    }
+
+    // Thông tin DUT (bọc trong .dut-meta-grid)
+    var dutBody = document.getElementById('h2293_dut_body');
+    if (dutBody) {
+        if (csv) {
+            var d = csv.dut || {};
+            var m = csv.meta || {};
+            dutBody.innerHTML =
+                '<div class="dut-meta-grid">' +
+                '<div class="dut-meta-item"><b>Thiết bị (Type / S/N):</b> ' + escapeHTML(d.type || '-') + ' / ' + escapeHTML(d.serialNumber || '-') + '</div>' +
+                '<div class="dut-meta-item"><b>Ngày đo / Máy 2293:</b> ' + escapeHTML(m.testDate || '-') + ' (S/N: ' + escapeHTML(m.deviceSN || '-') + ')</div>' +
+                '<div class="dut-meta-item"><b>Nhà SX / Tổ đấu dây:</b> ' + escapeHTML(d.manufacturer || '-') + ' / <b>' + escapeHTML(csv.vectorGroupFull || '-') + '</b></div>' +
+                '<div class="dut-meta-item"><b>Công suất / Tần số:</b> ' + escapeHTML(d.ratedPower || '-') + ' / ' + escapeHTML(d.frequency || '-') + '</div>' +
+                '</div>';
+        } else {
+            dutBody.innerHTML = '<div class="dut-meta-grid"><div class="dut-meta-item">Chỉ nạp file sóng nhị phân .BIN (' + escapeHTML(current2293State.binFileName || '') + ')</div></div>';
+        }
+    }
+
+    // Bảng Resistance (8 cột khớp thead)
+    var resBody = document.getElementById('h2293_res_tbody');
+    if (resBody) {
+        if (hasRes) {
+            resBody.innerHTML = ev.resistanceGroups.map(function(g) {
+                var badge = g.isOver ? '<span class="error-badge">VƯỢT</span>' : '<span class="pass-badge">ĐẠT</span>';
+                var currStr = (g.currentA !== null && isFinite(g.currentA)) ? g.currentA.toFixed(2) : '-';
+                return '<tr>' +
+                    '<td><b>' + escapeHTML(g.key) + '</b></td>' +
+                    '<td>' + currStr + '</td>' +
+                    '<td>' + g.tempC + '</td>' +
+                    '<td>' + (g.r75.A !== null ? g.r75.A.toFixed(4) : '-') + '</td>' +
+                    '<td>' + (g.r75.B !== null ? g.r75.B.toFixed(4) : '-') + '</td>' +
+                    '<td>' + (g.r75.C !== null ? g.r75.C.toFixed(4) : '-') + '</td>' +
+                    '<td><b>' + g.deltaR.toFixed(2) + '%</b></td>' +
+                    '<td>' + badge + '</td></tr>';
+            }).join('');
+        } else {
+            resBody.innerHTML = '<tr><td colspan="8">Không có dữ liệu điện trở 1 chiều trong file.</td></tr>';
+        }
+    }
+
+    // Bảng Turns Ratio (8 cột khớp thead)
+    var ratioBody = document.getElementById('h2293_ratio_tbody');
+    if (ratioBody) {
+        if (hasRatio) {
+            ratioBody.innerHTML = ev.ratioRows.map(function(r) {
+                var polTxt = r.polarity === 'rev' ? '<span class="error-badge">NGƯỢC ❌</span>' : '<span class="pass-badge">ĐÚNG ✅</span>';
+                var evalTxt = r.isOver ? '<span class="error-badge">VƯỢT</span>' : '<span class="pass-badge">ĐẠT</span>';
+                var connStr = escapeHTML(r.connection || r.phase || '-');
+                var currMaStr = (r.currentMa !== null && isFinite(r.currentMa)) ? r.currentMa.toFixed(2) : '-';
+                return '<tr>' +
+                    '<td><b>' + escapeHTML(r.description || '-') + '</b></td>' +
+                    '<td>' + connStr + '</td>' +
+                    '<td>' + (r.ratioNom !== null ? r.ratioNom.toFixed(3) : '-') + '</td>' +
+                    '<td>' + (r.ratioVolt !== null ? r.ratioVolt.toFixed(3) : '-') + '</td>' +
+                    '<td><b>' + (r.deviationPct !== null ? (r.deviationPct > 0 ? '+' : '') + r.deviationPct.toFixed(3) + '%' : '-') + '</b></td>' +
+                    '<td>' + (r.phaseDeg !== null ? r.phaseDeg.toFixed(2) + '°' : '-') + '<br>' + polTxt + '</td>' +
+                    '<td>' + currMaStr + '</td>' +
+                    '<td>' + evalTxt + '</td></tr>';
+            }).join('');
+        } else {
+            ratioBody.innerHTML = '<tr><td colspan="8">Không có dữ liệu tỉ số biến trong file.</td></tr>';
+        }
+    }
+
+    // Bảng DRM (8 cột khớp thead)
+    var drmBody = document.getElementById('h2293_drm_tbody');
+    if (drmBody) {
+        if (ev.drmRows.length > 0) {
+            drmBody.innerHTML = ev.drmRows.map(function(dm) {
+                var badge = dm.isAlert ? '<span class="error-badge">LỆCH >5ms</span>' : '<span class="pass-badge">ĐẠT</span>';
+                var rBefStr = (dm.rBefore !== null && isFinite(dm.rBefore)) ? dm.rBefore.toFixed(4) : '-';
+                var rAftStr = (dm.rAfter !== null && isFinite(dm.rAfter)) ? dm.rAfter.toFixed(4) : '-';
+                return '<tr>' +
+                    '<td><b>' + escapeHTML(dm.tapTransition || '-') + '</b></td>' +
+                    '<td>' + escapeHTML(dm.connection || dm.phase || '-') + '</td>' +
+                    '<td>' + rBefStr + '</td>' +
+                    '<td>' + rAftStr + '</td>' +
+                    '<td>' + (dm.tFallMs !== null && isFinite(dm.tFallMs) ? dm.tFallMs.toFixed(2) : '-') + '</td>' +
+                    '<td>' + (dm.tRiseMs !== null && isFinite(dm.tRiseMs) ? dm.tRiseMs.toFixed(2) : '-') + '</td>' +
+                    '<td>' + (dm.deltaIAmp !== null && isFinite(dm.deltaIAmp) ? dm.deltaIAmp.toFixed(2) : '-') + '</td>' +
+                    '<td>' + badge + '</td></tr>';
+            }).join('');
+        } else {
+            drmBody.innerHTML = '<tr><td colspan="8">Không có dữ liệu tổng hợp chuyển nấc DRM.</td></tr>';
+        }
+    }
+
+    // Chẩn đoán mở rộng (bọc trong .table-responsive > table.table-result)
+    var extraBody = document.getElementById('h2293_extra_body');
+    if (extraBody) {
+        var extraTables = [];
+        if (csv && csv.magneticBalance && csv.magneticBalance.length > 0) {
+            var mbHdr = csv.magneticBalance[0];
+            var mbRows = csv.magneticBalance.length > 1 ? csv.magneticBalance.slice(1) : csv.magneticBalance;
+            var isFirstHeader = mbHdr && mbHdr.some(function(c) { return /phase|u_|tap|desc/i.test(c || ''); });
+            var mbHeadHtml = isFirstHeader
+                ? '<tr>' + mbHdr.map(function(h) { return '<th>' + escapeHTML(h || '-') + '</th>'; }).join('') + '</tr>'
+                : '<tr><th>Cột 1</th><th>Cột 2</th><th>Cột 3</th><th>Cột 4</th></tr>';
+            var mbDataRows = isFirstHeader ? mbRows : csv.magneticBalance;
+            var mbBodyHtml = mbDataRows.map(function(row) {
+                return '<tr>' + row.map(function(cell) { return '<td>' + escapeHTML(cell || '-') + '</td>'; }).join('') + '</tr>';
+            }).join('');
+            extraTables.push('<h4 style="margin:6px 0; color:#0a3b82;">🧲 Cân bằng từ (Magnetic Balance)</h4><div class="table-responsive"><table class="table-result"><thead>' + mbHeadHtml + '</thead><tbody>' + mbBodyHtml + '</tbody></table></div>');
+        }
+        if (csv && csv.shortCircuitImp && csv.shortCircuitImp.length > 0) {
+            var scBodyHtml = csv.shortCircuitImp.map(function(s) {
+                return '<tr><td>' + escapeHTML(s.time || '-') + '</td><td>' + escapeHTML(s.description || '-') + '</td><td><b>' + (s.scImp3Phase !== null && isFinite(s.scImp3Phase) ? s.scImp3Phase.toFixed(2) + '%' : '-') + '</b></td></tr>';
+            }).join('');
+            extraTables.push('<h4 style="margin:10px 0 6px; color:#0a3b82;">⚡ Tổng trở ngắn mạch (Short-Circuit Impedance)</h4><div class="table-responsive"><table class="table-result"><thead><tr><th>Thời gian</th><th>Mô tả</th><th>Zk 3 pha (%)</th></tr></thead><tbody>' + scBodyHtml + '</tbody></table></div>');
+        }
+        if (csv && csv.vectorGroup && csv.vectorGroup.length > 0) {
+            var vgBodyHtml = csv.vectorGroup.map(function(row) {
+                return '<tr><td>' + escapeHTML(row[0] || '-') + '</td><td><b>' + escapeHTML(row[1] || '-') + '</b></td><td>' + escapeHTML(row[2] || '-') + '</td></tr>';
+            }).join('');
+            extraTables.push('<h4 style="margin:10px 0 6px; color:#0a3b82;">🔀 Nhận diện Tổ đấu dây (Vector Group Detection)</h4><div class="table-responsive"><table class="table-result"><thead><tr><th>Hạng mục</th><th>Tổ đấu dây</th><th>Góc lệch pha</th></tr></thead><tbody>' + vgBodyHtml + '</tbody></table></div>');
+        }
+        if (csv && csv.demag && csv.demag.length > 0) {
+            var dmBodyHtml = csv.demag.map(function(row) {
+                return '<tr><td>' + escapeHTML(row[0] || '-') + '</td><td><b>' + escapeHTML(row[1] || '-') + '</b></td><td>' + escapeHTML(row.slice(2).join(' ') || '-') + '</td></tr>';
+            }).join('');
+            extraTables.push('<h4 style="margin:10px 0 6px; color:#0a3b82;">♻️ Khử từ lõi thép (Demagnetisation)</h4><div class="table-responsive"><table class="table-result"><thead><tr><th>Thông số</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead><tbody>' + dmBodyHtml + '</tbody></table></div>');
+        }
+        extraBody.innerHTML = extraTables.length > 0 ? extraTables.join('') : '';
+    }
+
+    // Cập nhật select chọn chuyển nấc sóng .BIN
+    var tapSel = document.getElementById('h2293_drm_tap_sel');
+    if (tapSel && hasBinTrans) {
+        var prevVal = tapSel.value;
+        tapSel.innerHTML = bin.transitions.map(function(t) {
+            return '<option value="' + escapeHTML(t.tapTransition) + '">' + escapeHTML(t.tapTransition) + '</option>';
+        }).join('');
+        if (prevVal && bin.transitions.some(function(t) { return t.tapTransition === prevVal; })) {
+            tapSel.value = prevVal;
+        }
+    }
+
+    // Vẽ biểu đồ
+    if (typeof Chart !== 'undefined') {
+        var resCanvas = document.getElementById('h2293ResChart');
+        destroy2293Chart('res');
+        if (resCanvas && ev.resistanceGroups.length > 0) {
+            h2293Charts.res = new Chart(resCanvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ev.resistanceGroups.map(function(g) { return g.key; }),
+                    datasets: [
+                        { label: 'Pha A (Ω)', data: ev.resistanceGroups.map(function(g) { return g.r75.A; }), backgroundColor: '#d69e2e' },
+                        { label: 'Pha B (Ω)', data: ev.resistanceGroups.map(function(g) { return g.r75.B; }), backgroundColor: '#38a169' },
+                        { label: 'Pha C (Ω)', data: ev.resistanceGroups.map(function(g) { return g.r75.C; }), backgroundColor: '#e53e3e' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Điện trở R1C @75°C (Ω)' } }
+                }
+            });
+        }
+
+        var ratioCanvas = document.getElementById('h2293RatioChart');
+        destroy2293Chart('ratio');
+        if (ratioCanvas && ev.ratioRows.length > 0) {
+            h2293Charts.ratio = new Chart(ratioCanvas.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ev.ratioRows.map(function(r) { return (r.description || r.phase); }),
+                    datasets: [{
+                        label: 'Sai số tỉ số (%)',
+                        data: ev.ratioRows.map(function(r) { return r.deviationPct || 0; }),
+                        backgroundColor: ev.ratioRows.map(function(r) { return r.isOver ? '#e53e3e' : '#3182ce'; })
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { title: { display: true, text: 'Sai số Tỉ số biến Δ% (WA 2293)' } }
+                }
+            });
+        }
+    }
+
+    render2293DrmSummaryChart();
+    render2293DrmWaveChart();
+}
+
+function render2293DrmSummaryChart() {
+    destroy2293Chart('drmSummary');
+    if (typeof Chart === 'undefined') return;
+    var canvas = document.getElementById('h2293DrmSummaryChart');
+    var ev = current2293State.evalResult;
+    if (!canvas || !ev || !ev.drmRows || ev.drmRows.length === 0) return;
+
+    var metricEl = document.getElementById('h2293_drm_metric_sel');
+    var metricKey = metricEl ? metricEl.value : 'tFall';
+
+    var metricMap = {
+        tFall: { field: 'tFallMs', label: 'tFall [ms]' },
+        tRise: { field: 'tRiseMs', label: 'tRise [ms]' },
+        deltaI: { field: 'deltaIAmp', label: 'ΔI [A]' },
+        rBefore: { field: 'rBefore', label: 'R trước [Ω]' },
+        rAfter: { field: 'rAfter', label: 'R sau [Ω]' }
+    };
+    var cfg = metricMap[metricKey] || metricMap.tFall;
+
+    var transLabels = [];
+    var byTrans = {};
+    ev.drmRows.forEach(function(r) {
+        var key = r.tapTransition || 'Trans';
+        if (!byTrans[key]) {
+            byTrans[key] = {};
+            transLabels.push(key);
+        }
+        byTrans[key][r.phase || 'A'] = r[cfg.field];
+    });
+
+    h2293Charts.drmSummary = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: transLabels,
+            datasets: [
+                { label: 'Pha A', data: transLabels.map(function(k) { return byTrans[k].A || 0; }), backgroundColor: '#d69e2e' },
+                { label: 'Pha B', data: transLabels.map(function(k) { return byTrans[k].B || 0; }), backgroundColor: '#38a169' },
+                { label: 'Pha C', data: transLabels.map(function(k) { return byTrans[k].C || 0; }), backgroundColor: '#e53e3e' }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: { title: { display: true, text: 'Thống kê DRM: ' + cfg.label } }
+        }
+    });
+}
+
+function render2293DrmWaveChart() {
+    destroy2293Chart('drmWave');
+    var bin = current2293State.binData;
+    var statsEl = document.getElementById('h2293_drm_wave_stats');
+    if (!bin || !bin.transitions || bin.transitions.length === 0) {
+        if (statsEl) statsEl.innerHTML = '';
+        return;
+    }
+
+    var tapSel = document.getElementById('h2293_drm_tap_sel');
+    var selectedTap = (tapSel && tapSel.value) ? tapSel.value : bin.transitions[0].tapTransition;
+    var transObj = bin.transitions.find(function(t) { return t.tapTransition === selectedTap; }) || bin.transitions[0];
+    if (!transObj) return;
+
+    var magSel = document.getElementById('h2293_drm_mag_sel');
+    var magVal = magSel ? magSel.value : 'current';
+    var magCfgMap = {
+        current: { field: 'i', unit: 'A', title: 'Dòng điện I (A)' },
+        voltage: { field: 'u', unit: 'V', title: 'Điện áp U (V)' },
+        resistance: { field: 'r', unit: 'Ω', title: 'Điện trở động R (Ω)' }
+    };
+    var magCfg = magCfgMap[magVal] || magCfgMap.current;
+
+    var phaseDefs = [
+        { key: 'A', label: 'Pha A', color: '#d69e2e' },
+        { key: 'B', label: 'Pha B', color: '#38a169' },
+        { key: 'C', label: 'Pha C', color: '#e53e3e' }
+    ];
+
+    if (statsEl) {
+        var statChips = [];
+        phaseDefs.forEach(function(p) {
+            var rec = transObj.phases[p.key];
+            if (!rec) return;
+            var statusBadge = rec.openCircuit
+                ? '<span class="error-badge">HỞ MẠCH ❌ (' + rec.maxZeroMs.toFixed(2) + ' ms)</span>'
+                : '<span class="pass-badge">ĐẠT</span>';
+            statChips.push('<span style="display:inline-block; margin:2px 8px 2px 0; padding:3px 8px; background:#f7fafc; border:1px solid #cbd5e0; border-radius:6px; font-size:11px;">' +
+                '<b style="color:' + p.color + ';">' + p.label + '</b>: I_steady=<b>' + rec.iSteady.toFixed(2) + ' A</b> | I_min=<b>' + rec.iMin.toFixed(2) + ' A</b> | ΔI=<b>' + rec.deltaI.toFixed(2) + ' A</b> ' + statusBadge + '</span>');
+        });
+        statsEl.innerHTML = statChips.join('');
+    }
+
+    if (typeof Chart === 'undefined') return;
+    var canvas = document.getElementById('h2293DrmWaveChart');
+    if (!canvas) return;
+
+    var datasets = [];
+    phaseDefs.forEach(function(p) {
+        var rec = transObj.phases[p.key];
+        if (!rec) return;
+        var src = rec[magCfg.field] || rec.i;
+        var pts = [];
+        for (var idx = 0; idx < src.length; idx += 4) {
+            pts.push({ x: parseFloat((idx * rec.dtMs).toFixed(2)), y: parseFloat(src[idx].toFixed(4)) });
+        }
+        datasets.push({
+            label: p.label + ' (' + transObj.tapTransition + ')',
+            data: pts,
+            borderColor: p.color,
+            backgroundColor: p.color,
+            borderWidth: 1.5,
+            pointRadius: 0,
+            fill: false,
+            tension: 0.1
+        });
+    });
+
+    if (datasets.length === 0) return;
+
+    h2293Charts.drmWave = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: { datasets: datasets },
+        options: {
+            responsive: true,
+            animation: false,
+            plugins: { title: { display: true, text: 'Sóng DRM ' + transObj.tapTransition + ' [' + magCfg.unit + '] (~812 điểm/pha, 500 ms)' } },
+            scales: {
+                x: { type: 'linear', position: 'bottom', title: { display: true, text: 'Thời gian (ms)' }, min: 0, max: 500 },
+                y: { title: { display: true, text: magCfg.title } }
+            }
+        }
+    });
+}
+
+function build2293SampleCsv(kind) {
+    if (kind === 'ti') {
+        return [
+            'Document,TI 431 - 220kV',
+            'Serial Number,WA2293-SN-2026',
+            'Date,04/12/2026',
+            '***** DUT General *****',
+            'Serial Number,Type,Manufacturer,Working Order,Rated Power,Frequency,Notes',
+            'TI-431-SN01,TI 431,ABB,WO-2026-01,30 VA,50 Hz,TBA 220KV BẢO LỘC',
+            '***** DUT Specification *****',
+            'Winding,Phases,Connection,Vector Group,Rated Voltage,Rated Current,Taps,Material',
+            'CT,3,Star,,220 kV,1200 A,2,Copper',
+            '***** Resistance Measurement *****',
+            'Correction Temperature,75 °C',
+            'Time,Description,Current,Temp,Resistance,Rref',
+            '09:10:01,C1/1S1-1S2/A,1.0 A,30.0 °C,0.412 Ω,0.4821 Ω',
+            '09:10:12,C1/1S1-1S2/B,1.0 A,30.0 °C,0.415 Ω,0.4856 Ω',
+            '09:10:24,C1/1S1-1S2/C,1.0 A,30.0 °C,0.414 Ω,0.4844 Ω',
+            '09:11:05,C2/2S1-2S2/A,1.0 A,30.0 °C,0.520 Ω,0.6085 Ω',
+            '09:11:18,C2/2S1-2S2/B,1.0 A,30.0 °C,0.524 Ω,0.6131 Ω',
+            '09:11:30,C2/2S1-2S2/C,1.0 A,30.0 °C,0.522 Ω,0.6108 Ω',
+            '***** Turns Ratio Measurement *****',
+            'Time,Description,TestVoltage,Freq,Connection,RatioNom,RatioRaw,RatioVolt,RatioTurn,CalcNom,Deviation,Phase,Current',
+            '09:15:01,C1/1S1-1S2/A,40 V,50 Hz,A-N,1200,1200.6,1200.6,1200.6,1200,0.05 %,0.02 deg,12.5 mA',
+            '09:15:10,C1/1S1-1S2/B,40 V,50 Hz,B-N,1200,1199.4,1199.4,1199.4,1200,-0.05 %,0.01 deg,12.4 mA',
+            '09:15:20,C1/1S1-1S2/C,40 V,50 Hz,C-N,1200,1201.2,1201.2,1201.2,1200,0.10 %,-0.02 deg,12.6 mA',
+            '09:16:01,C2/2S1-2S2/A,40 V,50 Hz,A-N,1200,1201.8,1201.8,1201.8,1200,0.15 %,0.03 deg,13.1 mA',
+            '09:16:10,C2/2S1-2S2/B,40 V,50 Hz,B-N,1200,1198.8,1198.8,1198.8,1200,-0.10 %,0.00 deg,13.0 mA',
+            '09:16:20,C2/2S1-2S2/C,40 V,50 Hz,C-N,1200,1200.0,1200.0,1200.0,1200,0.00 %,-0.01 deg,13.2 mA'
+        ].join('\n');
+    }
+
+    if (kind === 'tu') {
+        return [
+            'Document,TU 171 - 110kV',
+            'Serial Number,WA2293-SN-2026',
+            'Date,04/12/2026',
+            '***** DUT General *****',
+            'Serial Number,Type,Manufacturer,Working Order,Rated Power,Frequency,Notes',
+            'TU-171-SN09,TU 171,SIEMENS,WO-2026-02,50 VA,50 Hz,TBA 220KV BẢO LỘC',
+            '***** DUT Specification *****',
+            'Winding,Phases,Connection,Vector Group,Rated Voltage,Rated Current,Taps,Material',
+            'HV,3,Y,,110 kV,1 A,1,Copper',
+            'Sec1,3,y,0,0.0635 kV,1 A,1,Copper',
+            'Sec2,3,y,0,0.0635 kV,1 A,1,Copper',
+            '***** Resistance Measurement *****',
+            'Correction Temperature,75 °C',
+            'Time,Description,Current,Temp,Resistance,Rref',
+            '10:05:01,Sec1/1/A,1.0 A,30.0 °C,0.425 Ω,0.4973 Ω',
+            '10:05:10,Sec1/1/B,1.0 A,30.0 °C,0.428 Ω,0.5008 Ω',
+            '10:05:20,Sec1/1/C,1.0 A,30.0 °C,0.4265 Ω,0.4991 Ω',
+            '10:06:01,Sec2/1/A,1.0 A,30.0 °C,0.430 Ω,0.5032 Ω',
+            '10:06:10,Sec2/1/B,1.0 A,30.0 °C,0.433 Ω,0.5067 Ω',
+            '10:06:20,Sec2/1/C,1.0 A,30.0 °C,0.4315 Ω,0.5049 Ω',
+            '***** Turns Ratio Measurement *****',
+            'Time,Description,TestVoltage,Freq,Connection,RatioNom,RatioRaw,RatioVolt,RatioTurn,CalcNom,Deviation,Phase,Current',
+            '10:10:01,Sec1/1/A,100 V,50 Hz,A-N,1000,999.68,999.68,999.68,1000,-0.032 %,0.01 deg,5.2 mA',
+            '10:10:12,Sec1/1/B,100 V,50 Hz,B-N,1000,999.75,999.75,999.75,1000,-0.025 %,0.02 deg,5.1 mA',
+            '10:10:24,Sec1/1/C,100 V,50 Hz,C-N,1000,999.84,999.84,999.84,1000,-0.016 %,-0.01 deg,5.3 mA',
+            '10:11:01,Sec2/1/A,100 V,50 Hz,A-N,1000,1000.66,1000.66,1000.66,1000,0.066 %,0.01 deg,5.4 mA',
+            '10:11:12,Sec2/1/B,100 V,50 Hz,B-N,1000,999.30,999.30,999.30,1000,-0.070 %,0.02 deg,5.2 mA',
+            '10:11:24,Sec2/1/C,100 V,50 Hz,C-N,1000,999.63,999.63,999.63,1000,-0.037 %,-0.01 deg,5.3 mA'
+        ].join('\n');
+    }
+
+    // kind === 'drm' (File tổng hợp đầy đủ WA 2293)
+    return [
+        'Document,AT1 220/110kV - OLTC DRM',
+        'Serial Number,WA2293-SN-2026',
+        'Date,04/12/2026',
+        'Software,V1.04',
+        '***** DUT General *****',
+        'Serial Number,Type,Manufacturer,Working Order,Rated Power,Frequency,Notes',
+        'AT1-220-2026,AT1 250MVA,ABB,WO-DRM-2026,250 MVA,50 Hz,TBA 220KV BẢO LỘC',
+        '***** DUT Specification *****',
+        'Winding,Phases,Connection,Vector Group,Rated Voltage,Rated Current,Taps,Material',
+        'HV,3,YN,,220 kV,656 A,4,Copper',
+        'LV,3,yn,0,110 kV,1312 A,1,Copper',
+        '----- Taps -----',
+        'Winding,Name,Voltage,Current',
+        'HV,1,242 kV,596 A',
+        ',2,231 kV,625 A',
+        ',3,220 kV,656 A',
+        ',4,209 kV,690 A',
+        '***** Vector Group Detection *****',
+        'Detected,YNyn0,0.02 deg',
+        '***** Resistance Measurement *****',
+        'Correction Temperature,75 °C',
+        'Time,Description,Current,Temp,Resistance,Rref',
+        '11:01:01,HV/1/A-N,10.0 A,32.0 °C,0.3120 Ω,0.3623 Ω',
+        '11:01:12,HV/1/B-N,10.0 A,32.0 °C,0.3135 Ω,0.3641 Ω',
+        '11:01:24,HV/1/C-N,10.0 A,32.0 °C,0.3128 Ω,0.3632 Ω',
+        '11:02:01,HV/2/A-N,10.0 A,32.0 °C,0.2980 Ω,0.3461 Ω',
+        '11:02:12,HV/2/B-N,10.0 A,32.0 °C,0.2991 Ω,0.3473 Ω',
+        '11:02:24,HV/2/C-N,10.0 A,32.0 °C,0.2985 Ω,0.3466 Ω',
+        '***** Turns Ratio Measurement *****',
+        'Time,Description,TestVoltage,Freq,Connection,RatioNom,RatioRaw,RatioVolt,RatioTurn,CalcNom,Deviation,Phase,Current',
+        '11:05:01,HV/1/A-N,100 V,50 Hz,A-N,2.200,2.201,2.201,2.201,2.200,0.045 %,0.01 deg,8.2 mA',
+        '11:05:10,HV/1/B-N,100 V,50 Hz,B-N,2.200,2.199,2.199,2.199,2.200,-0.045 %,0.00 deg,8.1 mA',
+        '11:05:20,HV/1/C-N,100 V,50 Hz,C-N,2.200,2.200,2.200,2.200,2.200,0.000 %,-0.01 deg,8.3 mA',
+        '***** Magnetic Balance *****',
+        'Phase,U_A,U_B,U_C',
+        'A-N,100.0,62.4,37.6',
+        '***** Short Circuit Impedance Measurement *****',
+        'Time,Description,U,I,P,Q,S,Z,R,X,L,Zk,Uk,Freq,ScImp3Phase',
+        '11:10:01,HV-LV,400,10,120,4500,4502,45.0,1.2,44.9,143,10.85,10.85,50,10.88',
+        '***** Demagnetisation *****',
+        'Status,Completed,Residual Flux < 1%',
+        '***** Tap Changer Measurement *****',
+        'Tap Transition,1 -> 2:A-N,1 -> 2:B-N,1 -> 2:C-N,2 -> 3:A-N,2 -> 3:B-N,2 -> 3:C-N,3 -> 4:A-N,3 -> 4:B-N,3 -> 4:C-N',
+        'Static Voltage Before (V),1.45,1.46,1.45,1.52,1.53,1.52,1.60,1.61,1.60',
+        'Static Voltage After (V),1.52,1.53,1.52,1.60,1.61,1.60,1.68,1.69,1.68',
+        'Static Current Before (A),10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0',
+        'Static Current After (A),10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0',
+        'Static Resistance Before (mΩ),145.0,146.0,145.0,152.0,153.0,152.0,160.0,161.0,160.0',
+        'Static Resistance After (mΩ),152.0,153.0,152.0,160.0,161.0,160.0,168.0,169.0,168.0',
+        'tFall (ms),14.2,14.8,14.5,15.1,15.4,15.0,14.6,14.9,14.7',
+        'tRise (ms),18.4,18.9,18.6,19.2,19.0,18.8,18.5,18.7,18.4',
+        'Delta (A),1.90,2.00,2.10,2.10,2.20,2.30,2.30,2.40,2.50'
+    ].join('\n');
+}
+
+function load2293Sample(kind) {
+    var mode = kind || 'drm';
+    var csvText = build2293SampleCsv(mode);
+    var csvName = 'Sample_WA2293_' + mode.toUpperCase() + '.csv';
+    current2293State.csvData = parseHaefely2293CSV(csvText, csvName);
+    current2293State.csvFileName = csvName;
+
+    if (mode === 'drm') {
+        var binBuf = buildSynthetic2293BinBuffer();
+        var binName = 'Sample_WA2293_DRM.bin';
+        current2293State.binData = parseHaefely2293BIN(binBuf, binName);
+        current2293State.binFileName = binName;
+    } else {
+        current2293State.binData = null;
+        current2293State.binFileName = '';
+    }
+
+    var eqEl = document.getElementById('h2293_equip_global');
+    if (eqEl && !eqEl.value.trim()) {
+        eqEl.value = current2293State.csvData.dut.type || ('WA2293 ' + mode.toUpperCase());
+    }
+    var stEl = document.getElementById('h2293_station_global');
+    if (stEl && !stEl.value.trim()) {
+        stEl.value = current2293State.csvData.dut.notes || 'TBA 220KV BẢO LỘC';
+    }
+
+    update2293FileStatusUI();
+    reEvaluate2293Current();
+    if (typeof showToast === 'function') showToast('✅ Đã nạp bộ dữ liệu mẫu WA 2293 (' + mode.toUpperCase() + ')!', 'success');
+}
+
+function download2293SampleFiles() {
+    var csvText = build2293SampleCsv('drm');
+    var binBuf = buildSynthetic2293BinBuffer();
+
+    var triggerDownload = function(blob, name) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    };
+
+    triggerDownload(new Blob([csvText], { type: 'text/csv;charset=utf-8;' }), 'Sample_WA2293_DRM.csv');
+    triggerDownload(new Blob([binBuf], { type: 'application/octet-stream' }), 'Sample_WA2293_DRM.bin');
+    if (typeof showToast === 'function') showToast('📥 Đã tải xuống 2 file mẫu .CSV & .BIN chuẩn WA 2293!', 'success');
+}
+
+function clear2293Workspace() {
+    current2293State = {
+        csvData: null,
+        binData: null,
+        evalResult: null,
+        csvFileName: '',
+        binFileName: ''
+    };
+    destroy2293Chart('res');
+    destroy2293Chart('ratio');
+    destroy2293Chart('drmSummary');
+    destroy2293Chart('drmWave');
+
+    var wrapper = document.getElementById('h2293_results_wrapper');
+    if (wrapper) wrapper.style.display = 'none';
+    update2293FileStatusUI();
+    if (typeof showToast === 'function') showToast('🧹 Đã xóa dữ liệu làm việc WA 2293!', 'success');
+}
+
+// ----------------------------------------------------------------------------
+// 5. LIÊN THÔNG DỮ LIỆU WA 2293 SANG TAB TI & TAB TU
+// ----------------------------------------------------------------------------
+
+function group2293RowsByCoilAndTap(rows) {
+    var coilOrder = [];
+    var coilMap = {};
+    (rows || []).forEach(function(r) {
+        var wKey = r.winding || 'W1';
+        var tKey = r.tap || '1';
+        if (!coilMap[wKey]) {
+            coilMap[wKey] = { winding: wKey, tapOrder: [], taps: {} };
+            coilOrder.push(wKey);
+        }
+        if (!coilMap[wKey].taps[tKey]) {
+            coilMap[wKey].taps[tKey] = { tap: tKey, rows: {} };
+            coilMap[wKey].tapOrder.push(tKey);
+        }
+        coilMap[wKey].taps[tKey].rows[r.phase || 'A'] = r;
+    });
+    return coilOrder.map(function(wk) {
+        var cm = coilMap[wk];
+        return {
+            winding: wk,
+            taps: cm.tapOrder.map(function(tk) { return cm.taps[tk]; })
+        };
+    });
+}
+
+function apply2293DataToTI(parsedCsv, sectionFilter) {
+    if (!parsedCsv) return false;
+    var filter = sectionFilter || 'all';
+
+    var eqEl = document.getElementById('ti_equip_global');
+    if (eqEl && (parsedCsv.dut.type || parsedCsv.dut.serialNumber)) {
+        eqEl.value = parsedCsv.dut.type || parsedCsv.dut.serialNumber;
+    }
+    var stEl = document.getElementById('ti_station_global');
+    if (stEl && parsedCsv.dut.notes) {
+        stEl.value = parsedCsv.dut.notes;
+    }
+
+    var appliedAny = false;
+
+    // TSB TI
+    if ((filter === 'all' || filter === 'tsb') && Array.isArray(parsedCsv.turnsRatio) && parsedCsv.turnsRatio.length > 0) {
+        // Xóa trắng giá trị đo cũ ở toàn bộ 8 cuộn x 5 phân dòng tránh dính dữ liệu cũ khác chế độ đo
+        for (var clrC = 1; clrC <= 8; clrC++) {
+            var clrPol = document.getElementById('ti_pol_c' + clrC);
+            if (clrPol) clrPol.value = 'ok';
+            for (var clrT = 1; clrT <= 5; clrT++) {
+                ['a', 'b', 'c'].forEach(function(pClr) {
+                    var oldEl = document.getElementById('ti_' + pClr + '_c' + clrC + '_t' + clrT);
+                    if (oldEl) oldEl.value = '';
+                });
+            }
+        }
+        var ratioMode = document.getElementById('ti_mode_ratio') || document.querySelector('input[name="ti_tsb_mode"][value="ratio"]');
+        if (ratioMode) {
+            ratioMode.checked = true;
+            if (typeof toggleTiTsbMode === 'function') toggleTiTsbMode('ratio');
+        }
+
+        var ratioGroups = group2293RowsByCoilAndTap(parsedCsv.turnsRatio);
+        var maxCoilsNeeded = Math.min(ratioGroups.length, 8);
+        var maxTapsNeeded = 1;
+        ratioGroups.forEach(function(cg) { if (cg.taps.length > maxTapsNeeded) maxTapsNeeded = cg.taps.length; });
+
+        var extraTsb = document.getElementById('ti_show_extra_tsb');
+        if (extraTsb && maxCoilsNeeded > 5) {
+            extraTsb.checked = true;
+            if (typeof toggleExtraCoilsTI === 'function') toggleExtraCoilsTI(true);
+        }
+        var fullTaps = document.getElementById('ti_full_taps');
+        if (fullTaps && maxTapsNeeded > 1) {
+            fullTaps.checked = true;
+            if (typeof toggleFullTapsTI === 'function') toggleFullTapsTI(true);
+        }
+
+        for (var cIdx = 0; cIdx < maxCoilsNeeded; cIdx++) {
+            var c = cIdx + 1;
+            var cg = ratioGroups[cIdx];
+            var coilRev = false;
+
+            for (var tIdx = 0; tIdx < Math.min(cg.taps.length, 5); tIdx++) {
+                var t = tIdx + 1;
+                var tg = cg.taps[tIdx];
+                var firstRow = tg.rows.A || tg.rows.B || tg.rows.C;
+                if (!firstRow) continue;
+
+                var tapIn = document.getElementById('ti_tap_name_tsb_c' + c + '_t' + t);
+                if (tapIn) tapIn.value = tg.tap || (c + 'S1-S2');
+
+                var ipNom = (firstRow.ratioNom !== null && isFinite(firstRow.ratioNom) && firstRow.ratioNom > 0) ? firstRow.ratioNom : 500;
+                var ipIn = document.getElementById('ti_ip_c' + c + '_t' + t);
+                var isIn = document.getElementById('ti_is_c' + c + '_t' + t);
+                if (ipIn) ipIn.value = ipNom;
+                if (isIn) isIn.value = 1;
+
+                ['A', 'B', 'C'].forEach(function(ph) {
+                    var row = tg.rows[ph];
+                    var el = document.getElementById('ti_' + ph.toLowerCase() + '_c' + c + '_t' + t);
+                    if (row && row.ratioVolt !== null && isFinite(row.ratioVolt) && el) {
+                        el.value = row.ratioVolt;
+                        appliedAny = true;
+                    }
+                    if (row && row.polarity === 'rev') coilRev = true;
+                });
+            }
+
+            var polEl = document.getElementById('ti_pol_c' + c);
+            if (polEl) polEl.value = coilRev ? 'rev' : 'ok';
+        }
+    }
+
+    // R1C TI (giữ nguyên đơn vị Ω)
+    if ((filter === 'all' || filter === 'r1c') && Array.isArray(parsedCsv.resistance) && parsedCsv.resistance.length > 0) {
+        // Xóa trắng giá trị đo R1C cũ trên 8 cuộn x 5 phân dòng trước khi nạp mới
+        for (var clrRc = 1; clrRc <= 8; clrRc++) {
+            for (var clrRt = 1; clrRt <= 5; clrRt++) {
+                ['a', 'b', 'c'].forEach(function(pClrR) {
+                    var oldREl = document.getElementById('ti_r_' + pClrR + '_c' + clrRc + '_t' + clrRt);
+                    if (oldREl) oldREl.value = '';
+                });
+            }
+        }
+        var resGroups = group2293RowsByCoilAndTap(parsedCsv.resistance);
+        var maxR1cCoils = Math.min(resGroups.length, 8);
+        var maxR1cTaps = 1;
+        resGroups.forEach(function(cg) { if (cg.taps.length > maxR1cTaps) maxR1cTaps = cg.taps.length; });
+
+        var extraR1c = document.getElementById('ti_show_extra_r1c');
+        if (extraR1c && maxR1cCoils > 5) {
+            extraR1c.checked = true;
+            if (typeof toggleExtraCoilsR1CTI === 'function') toggleExtraCoilsR1CTI(true);
+        }
+        var fullR1c = document.getElementById('ti_full_taps_r1c');
+        if (fullR1c && maxR1cTaps > 1) {
+            fullR1c.checked = true;
+            if (typeof toggleFullTapsR1CTI === 'function') toggleFullTapsR1CTI(true);
+        }
+
+        var phaseTemps = { A: null, B: null, C: null };
+        for (var cIdx2 = 0; cIdx2 < maxR1cCoils; cIdx2++) {
+            var c2 = cIdx2 + 1;
+            var cg2 = resGroups[cIdx2];
+            for (var tIdx2 = 0; tIdx2 < Math.min(cg2.taps.length, 5); tIdx2++) {
+                var t2 = tIdx2 + 1;
+                var tg2 = cg2.taps[tIdx2];
+                var tapIn2 = document.getElementById('ti_tap_name_r1c_c' + c2 + '_t' + t2);
+                if (tapIn2) tapIn2.value = tg2.tap || (c2 + 'S1-S2');
+
+                ['A', 'B', 'C'].forEach(function(ph) {
+                    var row = tg2.rows[ph];
+                    if (row) {
+                        if (phaseTemps[ph] === null && row.tempC !== null && isFinite(row.tempC)) phaseTemps[ph] = row.tempC;
+                        var el = document.getElementById('ti_r_' + ph.toLowerCase() + '_c' + c2 + '_t' + t2);
+                        if (el && row.rOhm !== null && isFinite(row.rOhm)) {
+                            el.value = parseFloat(row.rOhm.toFixed(4));
+                            appliedAny = true;
+                        }
+                    }
+                });
+            }
+        }
+
+        ['A', 'B', 'C'].forEach(function(ph) {
+            var tEl = document.getElementById('ti_temp_' + ph.toLowerCase() + '_r1c');
+            if (tEl && phaseTemps[ph] !== null) tEl.value = phaseTemps[ph];
+        });
+    }
+
+    return appliedAny;
+}
+
+function push2293ToTI() {
+    if (!current2293State.csvData) {
+        if (typeof showToast === 'function') showToast('Chưa có dữ liệu CSV 2293 để đẩy sang Tab TI!', 'warning');
+        return;
+    }
+    apply2293DataToTI(current2293State.csvData, 'all');
+    if (typeof switchMasterTab === 'function') switchMasterTab('ti');
+    if (typeof showToast === 'function') showToast('✅ Đã nạp dữ liệu máy 2293 sang Tab TI!', 'success');
+}
+
+function apply2293DataToTU(parsedCsv, sectionFilter) {
+    if (!parsedCsv) return false;
+    var filter = sectionFilter || 'all';
+
+    var eqEl = document.getElementById('tu_equip_global');
+    if (eqEl && (parsedCsv.dut.type || parsedCsv.dut.serialNumber)) {
+        eqEl.value = parsedCsv.dut.type || parsedCsv.dut.serialNumber;
+    }
+    var stEl = document.getElementById('tu_station_global');
+    if (stEl && parsedCsv.dut.notes) {
+        stEl.value = parsedCsv.dut.notes;
+    }
+
+    var appliedAny = false;
+
+    // TSB TU
+    if ((filter === 'all' || filter === 'tsb') && Array.isArray(parsedCsv.turnsRatio) && parsedCsv.turnsRatio.length > 0) {
+        // Xóa trắng giá trị tỉ số đo TU cũ trước khi nạp mới
+        ['a', 'b', 'c'].forEach(function(pClrTu) {
+            for (var kIdx = 1; kIdx <= 3; kIdx++) {
+                var oldK = document.getElementById('tu_k_' + pClrTu + kIdx);
+                if (oldK) oldK.value = '';
+            }
+        });
+        var directMode = document.getElementById('tu_mode_direct');
+        if (directMode) {
+            directMode.checked = true;
+            if (typeof toggleTuInputMode === 'function') toggleTuInputMode('direct');
+        }
+
+        // Xác định cấp điện áp sơ cấp từ specs hoặc ratioNom
+        var uSoKv = null;
+        if (Array.isArray(parsedCsv.specs) && parsedCsv.specs.length > 0 && isFinite(parsedCsv.specs[0].ratedVoltage)) {
+            var rv = parsedCsv.specs[0].ratedVoltage;
+            uSoKv = rv > 1000 ? rv / 1000 : rv;
+        }
+        var firstRatio = parsedCsv.turnsRatio[0];
+        if (!uSoKv && firstRatio && isFinite(firstRatio.ratioNom) && firstRatio.ratioNom > 0) {
+            var estKv = firstRatio.ratioNom * 0.11;
+            var stdList = [22, 35, 110, 220, 500];
+            for (var s = 0; s < stdList.length; s++) {
+                if (Math.abs(estKv - stdList[s]) / stdList[s] < 0.15) {
+                    uSoKv = stdList[s];
+                    break;
+                }
+            }
+            if (!uSoKv) uSoKv = parseFloat(estKv.toFixed(1));
+        }
+
+        if (uSoKv && isFinite(uSoKv)) {
+            var stdMatch = [22, 35, 110, 220, 500].find(function(v) { return Math.abs(v - uSoKv) < 0.5; });
+            if (stdMatch) {
+                var rStd = document.getElementById('so_' + stdMatch) || document.querySelector('input[name="tu_un_so"][value="' + stdMatch + '"]');
+                if (rStd) rStd.checked = true;
+            } else {
+                var rCust = document.getElementById('so_custom') || document.querySelector('input[name="tu_un_so"][value="custom"]');
+                if (rCust) rCust.checked = true;
+                var cValEl = document.getElementById('tu_un_so_custom_val');
+                if (cValEl) cValEl.value = uSoKv;
+            }
+            if (typeof toggleCustomUnSo === 'function') toggleCustomUnSo();
+        }
+
+        var ratioGroups = group2293RowsByCoilAndTap(parsedCsv.turnsRatio);
+        var hasCoil2 = ratioGroups.length >= 2;
+        var hasCoil3 = ratioGroups.length >= 3;
+
+        var t2None = document.getElementById('t2_none');
+        var t2Def = document.getElementById('t2_110_sqrt3') || document.querySelector('input[name="tu_un_thu2"]:not([value="none"])');
+        if (hasCoil2 && t2Def) t2Def.checked = true;
+        else if (!hasCoil2 && t2None) t2None.checked = true;
+
+        var t3None = document.getElementById('t3_none');
+        var t3Def = document.getElementById('t3_110_sqrt3') || document.querySelector('input[name="tu_un_thu3"]:not([value="none"])');
+        if (hasCoil3 && t3Def) t3Def.checked = true;
+        else if (!hasCoil3 && t3None) t3None.checked = true;
+
+        if (typeof updateTuCoilVisibility === 'function') updateTuCoilVisibility();
+
+        var hasRev = false;
+        for (var cIdx = 0; cIdx < Math.min(ratioGroups.length, 3); cIdx++) {
+            var coilNum = cIdx + 1;
+            var tg = ratioGroups[cIdx].taps[0];
+            if (!tg) continue;
+            ['A', 'B', 'C'].forEach(function(ph) {
+                var row = tg.rows[ph];
+                var el = document.getElementById('tu_k_' + ph.toLowerCase() + coilNum);
+                if (row && row.ratioVolt !== null && isFinite(row.ratioVolt) && el) {
+                    el.value = parseFloat(row.ratioVolt.toFixed(2));
+                    appliedAny = true;
+                }
+                if (row && row.polarity === 'rev') hasRev = true;
+            });
+        }
+
+        var polEl = document.getElementById('tu_polarity_status');
+        if (polEl) polEl.value = hasRev ? 'rev' : 'ok';
+    }
+
+    // R1C TU (QUY ĐỔI Ω -> mΩ: rOhm * 1000)
+    if ((filter === 'all' || filter === 'r1c') && Array.isArray(parsedCsv.resistance) && parsedCsv.resistance.length > 0) {
+        // Xóa trắng giá trị R1C TU cũ trước khi nạp mới
+        ['a', 'b', 'c'].forEach(function(pClrTuR) {
+            for (var rIdx = 1; rIdx <= 3; rIdx++) {
+                var oldTuR = document.getElementById('tu_r' + pClrTuR + '_' + rIdx);
+                if (oldTuR) oldTuR.value = '';
+            }
+        });
+        var resGroups = group2293RowsByCoilAndTap(parsedCsv.resistance);
+        var hasR2 = resGroups.length >= 2;
+        var hasR3 = resGroups.length >= 3;
+
+        if (filter === 'r1c') {
+            var t2n = document.getElementById('t2_none');
+            var t2d = document.getElementById('t2_110_sqrt3') || document.querySelector('input[name="tu_un_thu2"]:not([value="none"])');
+            if (hasR2 && t2d) t2d.checked = true;
+            else if (!hasR2 && t2n) t2n.checked = true;
+
+            var t3n = document.getElementById('t3_none');
+            var t3d = document.getElementById('t3_110_sqrt3') || document.querySelector('input[name="tu_un_thu3"]:not([value="none"])');
+            if (hasR3 && t3d) t3d.checked = true;
+            else if (!hasR3 && t3n) t3n.checked = true;
+            if (typeof updateTuCoilVisibility === 'function') updateTuCoilVisibility();
+        }
+
+        var tuTemps = { A: null, B: null, C: null };
+        for (var cIdx2 = 0; cIdx2 < Math.min(resGroups.length, 3); cIdx2++) {
+            var coilNum2 = cIdx2 + 1;
+            var tg2 = resGroups[cIdx2].taps[0];
+            if (!tg2) continue;
+            ['A', 'B', 'C'].forEach(function(ph) {
+                var row = tg2.rows[ph];
+                if (row) {
+                    if (tuTemps[ph] === null && row.tempC !== null && isFinite(row.tempC)) tuTemps[ph] = row.tempC;
+                    var el = document.getElementById('tu_r' + ph.toLowerCase() + '_' + coilNum2);
+                    if (el && row.rOhm !== null && isFinite(row.rOhm)) {
+                        el.value = parseFloat((row.rOhm * 1000).toFixed(2));
+                        appliedAny = true;
+                    }
+                }
+            });
+        }
+
+        ['A', 'B', 'C'].forEach(function(ph) {
+            var tEl = document.getElementById('tu_temp_' + ph.toLowerCase());
+            if (tEl && tuTemps[ph] !== null) tEl.value = tuTemps[ph];
+        });
+    }
+
+    return appliedAny;
+}
+
+function push2293ToTU() {
+    if (!current2293State.csvData) {
+        if (typeof showToast === 'function') showToast('Chưa có dữ liệu CSV 2293 để đẩy sang Tab TU!', 'warning');
+        return;
+    }
+    apply2293DataToTU(current2293State.csvData, 'all');
+    if (typeof switchMasterTab === 'function') switchMasterTab('tu');
+    if (typeof showToast === 'function') showToast('✅ Đã nạp dữ liệu máy 2293 sang Tab TU!', 'success');
+}
+
+function import2293CsvFileToModule(event, targetModule, section) {
+    var file = (event && event.target && event.target.files) ? event.target.files[0] : null;
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            var txt = decode2293BufferToText(e.target.result);
+            var parsed = parseHaefely2293CSV(txt, file.name);
+            var ok = false;
+            if (targetModule === 'ti') ok = apply2293DataToTI(parsed, section || 'all');
+            else if (targetModule === 'tu') ok = apply2293DataToTU(parsed, section || 'all');
+
+            if (typeof showToast === 'function') {
+                if (ok) showToast('✅ Đã nạp dữ liệu CSV 2293 (' + file.name + ') vào ' + targetModule.toUpperCase() + '!', 'success');
+                else showToast('⚠️ File CSV không có dữ liệu phù hợp cho mục ' + (section || targetModule).toUpperCase() + '!', 'warning');
+            }
+        } catch (err) {
+            if (typeof showToast === 'function') showToast('Lỗi đọc CSV 2293: ' + err.message, 'error');
+        } finally {
+            if (event && event.target) event.target.value = '';
+        }
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+async function luuKetQua2293() {
+    var ev = current2293State.evalResult;
+    if (!ev) {
+        if (typeof showToast === 'function') showToast('Chưa có kết quả đánh giá WA 2293 để lưu!', 'warning');
+        return;
+    }
+
+    var eqInput = document.getElementById('h2293_equip_global');
+    var stInput = document.getElementById('h2293_station_global');
+    var csv = current2293State.csvData;
+    var equipRaw = (eqInput && eqInput.value.trim()) ? eqInput.value.trim() : ((csv && csv.dut.type) || 'WA 2293');
+    var stationRaw = (stInput && stInput.value.trim()) ? stInput.value.trim() : ((csv && csv.dut.notes) || 'Trạm');
+    var equip = typeof escapeHTML === 'function' ? escapeHTML(equipRaw) : equipRaw;
+    var station = typeof escapeHTML === 'function' ? escapeHTML(stationRaw) : stationRaw;
+    var tag = equip + ' - ' + station;
+
+    var drift = (typeof checkHistoryDrift === 'function')
+        ? await checkHistoryDrift('h2293', tag, ev.rawData, 'H2293')
+        : { hasDriftAlert: false, html: '' };
+
+    var finalAlert = ev.hasAlert || !!(drift && drift.hasDriftAlert);
+    var detail = ev.detailHtml + (drift && drift.html ? drift.html : '');
+    var maxErrStr = 'ΔR=' + ev.maxLech.toFixed(2) + '% | δ=' + ev.maxError.toFixed(2) + '%';
+
+    if (typeof luuVaoDatabase === 'function') {
+        await luuVaoDatabase('h2293', {
+            time: typeof layThoiGian === 'function' ? layThoiGian() : new Date().toLocaleString(),
+            category: 'h2293',
+            type: 'Kết Quả Máy 2293-HAEFELY',
+            tag: tag,
+            equip: equip,
+            station: station,
+            detail: detail,
+            rawData: ev.rawData,
+            maxError: maxErrStr,
+            status: finalAlert ? 'CẦN LƯU Ý (VƯỢT CHUẨN)' : 'ĐẠT TIÊU CHUẨN'
+        });
+    }
+}
+
 
 // ==========================================
 // CƠ SỞ DỮ LIỆU INDEXEDDB & ĐỒNG BỘ CLOUD (SHEETS)
@@ -2074,19 +4692,160 @@ function inferRecordCategory(record) {
     if (!record) return 'th';
     if (record.category) return String(record.category).toLowerCase();
     var t = record.type || "";
+    if (t.includes('2293')) return 'h2293';
     return t.includes('Tỉ Số') ? 'tsb' : (t.includes('R1C') ? 'r1c' : 'th');
+}
+
+function getOrderedSectionKeys(sections, baseOrder) {
+    var order = (baseOrder || ['tsb', 'r1c', 'th', 'h2293']).slice();
+    if (sections && typeof sections === 'object') {
+        Object.keys(sections).forEach(function(k) {
+            if (order.indexOf(k) === -1) order.push(k);
+        });
+    }
+    return order;
 }
 
 function getRecordDetailHtml(item) {
     if (!item) return "";
     if (item.detail) return item.detail;
     if (item.detailSections) {
-        return ['tsb', 'r1c', 'th']
+        var keys = getOrderedSectionKeys(item.detailSections, ['tsb', 'r1c', 'th', 'h2293']);
+        return keys
             .map(function(k) { return item.detailSections[k]; })
             .filter(Boolean)
             .join("<hr style='margin:6px 0; border:0; border-top:1px dashed #cbd5e0;'>");
     }
     return (item.tsbDetail || "") + (item.r1cDetail || "") + (item.thDetail || "");
+}
+
+function getPastCoils(record) {
+    if (!record) return null;
+    return record.rawSections?.h2293?.coils ||
+        record.rawSections?.r1c?.coils ||
+        record.rawR1C?.coils ||
+        record.rawData?.coils ||
+        null;
+}
+
+function getPastMaxError(record) {
+    if (!record) return undefined;
+    var candidates = [
+        record.rawSections?.h2293?.maxError,
+        record.rawSections?.tsb?.maxError,
+        record.rawTSB?.maxError,
+        record.rawData?.maxError
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+        if (candidates[i] !== null && candidates[i] !== undefined && !isNaN(parseFloat(candidates[i]))) {
+            return candidates[i];
+        }
+    }
+    return undefined;
+}
+
+function evaluateR1CDrift(pastRecords, currentData, esc) {
+    if (!currentData || !currentData.coils) {
+        return { foundBaseline: false, comparedCount: 0, hasDriftAlert: false, html: "" };
+    }
+
+    var initialRecord = null;
+    var initCoils = null;
+    for (var idx = pastRecords.length - 1; idx >= 0; idx--) {
+        var candCoils = getPastCoils(pastRecords[idx]);
+        if (candCoils) {
+            initialRecord = pastRecords[idx];
+            initCoils = candCoils;
+            break;
+        }
+    }
+
+    if (!initCoils) {
+        return { foundBaseline: false, comparedCount: 0, hasDriftAlert: false, html: "" };
+    }
+
+    var initialDay = (initialRecord.time || "").split(" ")[0];
+    var hasDriftAlert = false;
+    var driftDetails = [];
+    var comparedCount = 0;
+
+    var coilKeys = Object.keys(currentData.coils);
+    for (var ci = 0; ci < coilKeys.length; ci++) {
+        var c = coilKeys[ci];
+        var curCoil = currentData.coils[c];
+        var initCoil = initCoils[c];
+        if (!curCoil || !initCoil) continue;
+        var coilLabel = curCoil.name || curCoil.label || (Array.isArray(currentData.coils) ? ("Cuộn " + (parseInt(c, 10) + 1)) : c);
+
+        var phases = ['A', 'B', 'C'];
+        for (var pi = 0; pi < phases.length; pi++) {
+            var pha = phases[pi];
+            var initVal = parseFloat(initCoil[pha]);
+            var curVal = parseFloat(curCoil[pha]);
+            if (!isNaN(initVal) && initVal !== 0 && !isNaN(curVal)) {
+                comparedCount++;
+                var change = Math.abs(curVal - initVal) / Math.abs(initVal) * 100;
+                if (change > 5.0) {
+                    hasDriftAlert = true;
+                    driftDetails.push(coilLabel + " pha " + pha + ": " + change.toFixed(2) + "%");
+                }
+            }
+        }
+    }
+
+    if (comparedCount === 0) {
+        return { foundBaseline: true, comparedCount: 0, hasDriftAlert: false, html: "" };
+    }
+    if (hasDriftAlert) {
+        return {
+            foundBaseline: true,
+            comparedCount: comparedCount,
+            hasDriftAlert: true,
+            html: "<br><span style='color:#c53030; font-weight:bold;'>⚠️ CẢNH BÁO CBM R1C: Biến động > 5% so với Baseline ngày " + esc(initialDay) + " (" + esc(driftDetails.join("; ")) + ").</span>"
+        };
+    }
+    return {
+        foundBaseline: true,
+        comparedCount: comparedCount,
+        hasDriftAlert: false,
+        html: "<br>✅ <i>CBM R1C ổn định so với Baseline ngày " + esc(initialDay) + " (mọi pha ≤ 5%).</i>"
+    };
+}
+
+function evaluateTSBDrift(pastRecords, currentData, esc) {
+    if (!currentData || currentData.maxError === null || currentData.maxError === undefined || isNaN(parseFloat(currentData.maxError))) {
+        return { foundBaseline: false, hasDriftAlert: false, html: "" };
+    }
+
+    var oldRecord = null;
+    var oldMax = undefined;
+    for (var i = 0; i < pastRecords.length; i++) {
+        var candMax = getPastMaxError(pastRecords[i]);
+        if (candMax !== undefined) {
+            oldRecord = pastRecords[i];
+            oldMax = candMax;
+            break;
+        }
+    }
+
+    if (oldMax === undefined) {
+        return { foundBaseline: false, hasDriftAlert: false, html: "" };
+    }
+
+    var oldDay = (oldRecord.time || "").split(" ")[0];
+    var diffTsb = Math.abs(Math.abs(parseFloat(currentData.maxError)) - Math.abs(parseFloat(oldMax)));
+    if (diffTsb > 0.5) {
+        return {
+            foundBaseline: true,
+            hasDriftAlert: true,
+            html: "<br><span style='color:#c53030; font-weight:bold;'>⚠️ CẢNH BÁO CBM TSB: Sai số biến động " + diffTsb.toFixed(3) + "% (> 0.5%) so với kỳ trước ngày " + esc(oldDay) + " (" + parseFloat(oldMax) + "% → " + parseFloat(currentData.maxError) + "%).</span>"
+        };
+    }
+    return {
+        foundBaseline: true,
+        hasDriftAlert: false,
+        html: "<br>✅ <i>CBM TSB ổn định so với kỳ trước ngày " + esc(oldDay) + " (chênh lệch " + diffTsb.toFixed(3) + "% ≤ 0.5%).</i>"
+    };
 }
 
 async function checkHistoryDrift(type, currentTag, currentData, dataType) {
@@ -2105,100 +4864,36 @@ async function checkHistoryDrift(type, currentTag, currentData, dataType) {
             return histTag === normTag && histDay && histDay !== todayStr;
         });
 
+        var baselineMsg = "<br>ℹ️ <i>CBM: Bản ghi đầu tiên (dùng làm mốc Baseline cho các kỳ đo sau).</i>";
         if (pastRecords.length === 0) {
-            return {
-                hasDriftAlert: false,
-                html: "<br>ℹ️ <i>CBM: Bản ghi đầu tiên (dùng làm mốc Baseline cho các kỳ đo sau).</i>"
-            };
+            return { hasDriftAlert: false, html: baselineMsg };
         }
 
         var esc = typeof escapeHTML === 'function' ? escapeHTML : function(v) { return String(v || ""); };
 
         if (dataType === 'R1C') {
-            var initialRecord = pastRecords[pastRecords.length - 1];
-            var initCoils = initialRecord.rawSections?.r1c?.coils || initialRecord.rawR1C?.coils || initialRecord.rawData?.coils;
-            if (!initCoils) {
-                for (var idx = pastRecords.length - 1; idx >= 0; idx--) {
-                    var cand = pastRecords[idx];
-                    var candCoils = cand.rawSections?.r1c?.coils || cand.rawR1C?.coils || cand.rawData?.coils;
-                    if (candCoils) {
-                        initialRecord = cand;
-                        initCoils = candCoils;
-                        break;
-                    }
-                }
+            var r1cOnly = evaluateR1CDrift(pastRecords, currentData, esc);
+            if (!r1cOnly.foundBaseline) {
+                return { hasDriftAlert: false, html: baselineMsg };
             }
-            if (!initCoils || !currentData || !currentData.coils) {
-                return {
-                    hasDriftAlert: false,
-                    html: "<br>ℹ️ <i>CBM: Bản ghi đầu tiên (dùng làm mốc Baseline cho các kỳ đo sau).</i>"
-                };
-            }
-
-            var initialDay = (initialRecord.time || "").split(" ")[0];
-            var hasDriftAlert = false;
-            var driftDetails = [];
-            var comparedCount = 0;
-
-            var coilKeys = Object.keys(currentData.coils);
-            for (var ci = 0; ci < coilKeys.length; ci++) {
-                var c = coilKeys[ci];
-                var curCoil = currentData.coils[c];
-                var initCoil = initCoils[c];
-                if (!curCoil || !initCoil) continue;
-                var coilLabel = curCoil.name || curCoil.label || (Array.isArray(currentData.coils) ? ("Cuộn " + (parseInt(c, 10) + 1)) : c);
-
-                var phases = ['A', 'B', 'C'];
-                for (var pi = 0; pi < phases.length; pi++) {
-                    var pha = phases[pi];
-                    var initVal = parseFloat(initCoil[pha]);
-                    var curVal = parseFloat(curCoil[pha]);
-                    if (!isNaN(initVal) && initVal !== 0 && !isNaN(curVal)) {
-                        comparedCount++;
-                        var change = Math.abs(curVal - initVal) / Math.abs(initVal) * 100;
-                        if (change > 5.0) {
-                            hasDriftAlert = true;
-                            driftDetails.push(coilLabel + " pha " + pha + ": " + change.toFixed(2) + "%");
-                        }
-                    }
-                }
-            }
-
-            if (comparedCount === 0) {
-                return { hasDriftAlert: false, html: "" };
-            }
-            if (hasDriftAlert) {
-                return {
-                    hasDriftAlert: true,
-                    html: "<br><span style='color:#c53030; font-weight:bold;'>⚠️ CẢNH BÁO CBM R1C: Biến động > 5% so với Baseline ngày " + esc(initialDay) + " (" + esc(driftDetails.join("; ")) + ").</span>"
-                };
-            }
-            return {
-                hasDriftAlert: false,
-                html: "<br>✅ <i>CBM R1C ổn định so với Baseline ngày " + esc(initialDay) + " (mọi pha ≤ 5%).</i>"
-            };
+            return { hasDriftAlert: r1cOnly.hasDriftAlert, html: r1cOnly.html };
         }
 
         if (dataType === 'TSB') {
-            var oldRecord = pastRecords.find(function(r) {
-                return (r.rawSections?.tsb?.maxError ?? r.rawTSB?.maxError ?? (!r.rawData?.coils ? r.rawData?.maxError : undefined)) !== undefined;
-            }) || pastRecords[0];
-            var oldMax = oldRecord.rawSections?.tsb?.maxError ?? oldRecord.rawTSB?.maxError ?? oldRecord.rawData?.maxError;
-            if (!isNaN(parseFloat(oldMax)) && currentData && !isNaN(parseFloat(currentData.maxError))) {
-                var oldDay = (oldRecord.time || "").split(" ")[0];
-                var diffTsb = Math.abs(Math.abs(parseFloat(currentData.maxError)) - Math.abs(parseFloat(oldMax)));
-                if (diffTsb > 0.5) {
-                    return {
-                        hasDriftAlert: true,
-                        html: "<br><span style='color:#c53030; font-weight:bold;'>⚠️ CẢNH BÁO CBM TSB: Sai số biến động " + diffTsb.toFixed(3) + "% (> 0.5%) so với kỳ trước ngày " + esc(oldDay) + " (" + parseFloat(oldMax) + "% → " + parseFloat(currentData.maxError) + "%).</span>"
-                    };
-                }
-                return {
-                    hasDriftAlert: false,
-                    html: "<br>✅ <i>CBM TSB ổn định so với kỳ trước ngày " + esc(oldDay) + " (chênh lệch " + diffTsb.toFixed(3) + "% ≤ 0.5%).</i>"
-                };
+            var tsbOnly = evaluateTSBDrift(pastRecords, currentData, esc);
+            return { hasDriftAlert: tsbOnly.hasDriftAlert, html: tsbOnly.html };
+        }
+
+        if (dataType === 'H2293') {
+            var r1cRes = evaluateR1CDrift(pastRecords, currentData, esc);
+            var tsbRes = evaluateTSBDrift(pastRecords, currentData, esc);
+            if (!r1cRes.foundBaseline && !tsbRes.foundBaseline) {
+                return { hasDriftAlert: false, html: baselineMsg };
             }
-            return { hasDriftAlert: false, html: "" };
+            return {
+                hasDriftAlert: Boolean(r1cRes.hasDriftAlert || tsbRes.hasDriftAlert),
+                html: (r1cRes.foundBaseline ? r1cRes.html : "") + (tsbRes.foundBaseline ? tsbRes.html : "")
+            };
         }
 
         return { hasDriftAlert: false, html: "" };
@@ -2217,7 +4912,7 @@ async function luuVaoDatabase(type, record) {
         var cat = inferRecordCategory(record);
         var recStatus = record.status || "ĐẠT TIÊU CHUẨN";
         var recMaxError = record.maxError || "";
-        var sectionOrder = ['tsb', 'r1c', 'th'];
+        var sectionOrder = ['tsb', 'r1c', 'th', 'h2293'];
         var merged = false;
 
         if (history.length > 0) {
@@ -2268,12 +4963,15 @@ async function luuVaoDatabase(type, record) {
 
                 target.time = record.time;
                 target.synced = false;
-                target.detail = sectionOrder
+                var dynamicOrder = getOrderedSectionKeys(target.detailSections, sectionOrder);
+                dynamicOrder = getOrderedSectionKeys(target.errorSections, dynamicOrder);
+
+                target.detail = dynamicOrder
                     .map(function(k) { return target.detailSections[k]; })
                     .filter(Boolean)
                     .join("<hr style='margin:6px 0; border:0; border-top:1px dashed #cbd5e0;'>");
                 target.rawData = target.rawSections[cat];
-                target.maxError = sectionOrder
+                target.maxError = dynamicOrder
                     .map(function(k) { return target.errorSections[k]; })
                     .filter(Boolean)
                     .join(" | ");
@@ -2284,7 +4982,7 @@ async function luuVaoDatabase(type, record) {
                 });
                 target.status = hasAlert ? "CẦN LƯU Ý (VƯỢT CHUẨN)" : "ĐẠT TIÊU CHUẨN";
 
-                var cats = sectionOrder.filter(function(k) { return Boolean(target.detailSections[k]); });
+                var cats = dynamicOrder.filter(function(k) { return Boolean(target.detailSections[k]); });
                 target.type = cats.length >= 2
                     ? ("Biên bản Tổng hợp " + type.toUpperCase() + " (" + cats.join("+").toUpperCase() + ")")
                     : record.type;
@@ -2358,7 +5056,8 @@ async function copyKetQuaJson(type, category) {
                 var matchesShape =
                     (cat === 'r1c' && (item.rawData.coils !== undefined || item.rawData.maxLech !== undefined)) ||
                     (cat === 'tsb' && item.rawData.maxError !== undefined && item.rawData.coils === undefined) ||
-                    (cat === 'th' && inferredCat === 'th');
+                    (cat === 'th' && inferredCat === 'th') ||
+                    (cat === 'h2293' && inferredCat === 'h2293');
                 if (!cat || inferredCat === cat || matchesShape) {
                     dataToCopy = item.rawData;
                     break;
@@ -2775,7 +5474,7 @@ async function triggerAutoSyncQueue(manual = false) {
         return;
     }
     isAutoSyncRunning = true;
-    const types = ['ti', 'tu'];
+    const types = ['ti', 'tu', 'h2293'];
     let syncCount = 0;
 
     try {
@@ -2818,7 +5517,7 @@ async function triggerAutoSyncQueue(manual = false) {
         if (syncCount > 0) {
             showToast("☁️ Đã tự động đồng bộ " + syncCount + " bản ghi lên Google Sheets!", "success");
         } else if (manual) {
-            showToast("✅ Toàn bộ dữ liệu TI, TU đã được đồng bộ!", "success");
+            showToast("✅ Toàn bộ dữ liệu TI, TU & Máy 2293 đã được đồng bộ!", "success");
         }
     } finally {
         isAutoSyncRunning = false;

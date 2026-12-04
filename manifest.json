@@ -1,7 +1,7 @@
 {
   "name": "CBM Thí Nghiệm TI & TU - PTC3 (QĐ 1901/QĐ-EVNNPT)",
   "short_name": "CBM TI-TU",
-  "description": "Ứng dụng tính toán, đánh giá tiêu chuẩn thí nghiệm & CBM Máy biến dòng (TI/CT) và Máy biến điện áp (TU/VT) theo QĐ 1901/QĐ-EVNNPT",
+  "description": "Ứng dụng tính toán, đánh giá tiêu chuẩn thí nghiệm & CBM Máy biến dòng (TI/CT), Máy biến điện áp (TU/VT) và đọc kết quả máy đo 2293-HAEFELY TEST AG theo QĐ 1901/QĐ-EVNNPT",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f4f7fa",
